@@ -282,6 +282,55 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .danger-btn{width:100%;border:3px solid #f0b4b4;background:#fff5f5;color:#b02525;border-radius:16px;padding:13px;font-size:17px;font-weight:800;min-height:54px}
 .danger-btn.confirm{background:#e03131;border-color:#e03131;color:#fff}
 .cancel-btn{width:100%;border:2px solid var(--line);background:#eef5fd;border-radius:16px;padding:13px;font-size:17px;font-weight:800;min-height:54px}
+/* motivation panel: daily goal, badges, weekly missions (signed in only) */
+.mot-panel{background:rgba(255,255,255,.92);border:3px solid var(--line);border-radius:20px;padding:12px 14px;margin:10px 0 4px;box-shadow:var(--shadow)}
+.mot-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mot-head.sub{margin-top:14px}
+.mot-title{font-size:19px;font-weight:800}
+.mot-streak{font-weight:800;color:#d9480f;background:#fff1e6;border:2px solid #ffd8b8;border-radius:999px;padding:2px 10px;font-size:15px;white-space:nowrap}
+.mot-goal-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.mot-bar{flex:1;height:16px;background:#e8f2fb;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.mot-bar>div{height:100%;background:linear-gradient(90deg,#4dabf7,#1d7fb8);border-radius:999px;transition:width .45s ease}
+.mot-bar.done>div{background:linear-gradient(90deg,#ffd43b,#f08c00)}
+.mot-bar.mission{height:11px}
+.mot-bar.mission>div{background:linear-gradient(90deg,#37c978,#1d9e57)}
+.mot-goal-count{font-weight:800;font-size:17px;white-space:nowrap}
+.mot-star{font-size:24px;color:#c3d5e8;line-height:1}
+.mot-star.on{color:#ffb703;text-shadow:0 2px 8px rgba(255,183,3,.55)}
+.mot-note{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--ink2)}
+.mot-note.center{text-align:center}
+.mission-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.mission-ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#eef5fd;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px}
+.mission-row.done .mission-ic{background:#e2f7e9;border-color:#9adbb5}
+.mission-main{flex:1;min-width:0}
+.mission-text{display:block;font-weight:800;font-size:15.5px;line-height:1.25;margin-bottom:5px}
+.mission-count{font-weight:800;color:var(--ink2);white-space:nowrap;font-size:15px}
+.mission-row.done .mission-count{color:var(--green);font-size:20px}
+.mot-badges{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;border:2px solid var(--line);background:#f4f9ff;border-radius:16px;padding:9px 12px;text-align:left;min-height:52px}
+.mot-badges:active{transform:scale(.99)}
+.mot-badges-icons{display:flex;gap:4px;flex:0 0 auto}
+.badge-mini{width:34px;height:34px;border-radius:50%;background:#fff6df;border:2px solid #f3d98b;display:flex;align-items:center;justify-content:center;font-size:18px}
+.mot-badges-text{flex:1;font-weight:800;font-size:16px}
+.mot-chev{font-size:24px;font-weight:800;color:var(--ink2)}
+.mot-event{display:inline-block;margin-top:8px;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;border:2px solid}
+.mot-event.goal{background:#fff6df;border-color:#f3d98b;color:#7a5200}
+.mot-event.badge{background:#f3e8fd;border-color:#d0bfff;color:#5f3dc4}
+.mot-event.mission{background:#e2f7e9;border-color:#9adbb5;color:#0e5c32}
+.modal-sec{font-size:19px;font-weight:800;margin:18px 0 4px}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+@media(min-width:640px){.badge-grid{grid-template-columns:repeat(4,1fr)}}
+.badge-cell{border:2px solid var(--line);background:#f4f9ff;border-radius:16px;padding:9px 6px 8px;text-align:center}
+.badge-cell .b-ic{width:46px;height:46px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;border:2px solid rgba(20,51,92,.12)}
+.badge-cell .b-name{display:block;font-weight:800;font-size:13.5px;line-height:1.15;margin-top:6px}
+.badge-cell .b-desc{display:block;font-weight:700;font-size:11.5px;line-height:1.25;color:var(--ink2);margin-top:3px}
+.badge-cell.locked{opacity:.55}
+.badge-cell.locked .b-ic{filter:grayscale(1)}
+.badge-cell.on{border-color:#f3d98b;background:#fffaf0}
+.badge-cell.on .b-desc{color:#0e5c32}
+.goal-opts{display:flex;gap:9px;margin-top:10px}
+.goal-opt{flex:1;border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px;font-size:17px;font-weight:800;min-height:48px}
+.goal-opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
+@media(prefers-reduced-motion:reduce){.mot-bar>div{transition:none}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -297,6 +346,7 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
   <!-- HOME -->
   <main id="screen-home">
     <div class="account-bar" id="account-bar"></div>
+    <div id="motivation-panel"></div>
     <h1 id="home-title"></h1>
     <p class="sub" id="home-sub"></p>
     <h2 class="step"><span class="num">1</span><span id="step1"></span></h2>
@@ -446,7 +496,7 @@ var I18N = {
     promptCap2Country: function (cap) { return "Stolica to <span class=\"hl\">" + cap + "</span> — które to państwo?"; },
     promptFlag2Cap: "Czyja to flaga? Jaka jest stolica tego państwa?",
     guestTitle: "Grasz bez konta",
-    guestDesc: "Postępy zapisują się tylko w tej przeglądarce. Zaloguj się kontem Google, aby mieć je na każdym komputerze i wybrać swój avatar.",
+    guestDesc: "Postępy zapisują się tylko w tej przeglądarce. Zaloguj się kontem Google, aby mieć je na każdym komputerze, wybrać avatar oraz zdobywać odznaki, misje i cel dnia.",
     loginGoogle: "Zaloguj się przez Google",
     accountLoading: "Łączenie z kontem…",
     accountDesc: "Postępy zapisują się na Twoim koncie ✓",
@@ -456,18 +506,32 @@ var I18N = {
     logout: "Wyloguj",
     avatarBtn: "Avatar",
     avatarTitle: "Wybierz swój avatar",
-    loginInfo: "Po zalogowaniu kontem Google wybierzesz swój avatar, a postępy i rekordy będą zapisywane na Twoim koncie — te same na każdym komputerze.",
+    loginInfo: "Po zalogowaniu kontem Google wybierzesz swój avatar, a postępy, rekordy, cel dnia, odznaki i misje będą zapisywane na Twoim koncie — te same na każdym komputerze.",
     avatarAccountNote: "Avatar jest zapisany na Twoim koncie — zobaczysz go na każdym komputerze.",
     close: "Zamknij",
     resetTitle: "Reset wyników i statystyk",
-    resetDesc: "Usunie wszystkie postępy, poziomy i rekordy z Twojego konta. Avatara nie rusza. Tego nie da się cofnąć.",
+    resetDesc: "Usunie wszystkie postępy, poziomy, rekordy, odznaki i misje z Twojego konta. Avatara i celu dnia nie rusza. Tego nie da się cofnąć.",
     resetBtn: "Resetuj wyniki i statystyki",
     resetConfirm: "Na pewno? Wszystkie postępy i rekordy znikną z konta.",
     resetYes: "Tak, resetuj",
     cancel: "Anuluj",
     resetDone: "Zresetowano. Możesz zaczynać od nowa! 🌱",
     loginError: "Nie udało się zalogować. Spróbuj jeszcze raz.",
-    loginDomainError: "Logowanie działa na stronie dariuszt007.github.io — otwórz quiz tam i spróbuj ponownie."
+    loginDomainError: "Logowanie działa na stronie dariuszt007.github.io — otwórz quiz tam i spróbuj ponownie.",
+    accountTitle: "Twoje konto",
+    goalTitle: "Cel dnia",
+    goalDone: "Cel dnia osiągnięty! ⭐ Brawo!",
+    goalLeft: function (n) { return "Jeszcze " + n + (n === 1 ? " pytanie" : (n < 5 ? " pytania" : " pytań")) + " do celu dnia."; },
+    streakDays: function (n) { return "Seria: " + n + (n === 1 ? " dzień" : " dni"); },
+    missionsTitle: "Misje tygodnia",
+    badgesTitle: "Odznaki",
+    badgesCount: function (x, y) { return x + " / " + y + " zdobytych"; },
+    badgesNone: "Pierwsza odznaka czeka!",
+    goalSetting: "Cel dnia — ile pytań?",
+    goalSettingNote: "Cel dnia, odznaki i misje zapisują się na Twoim koncie — te same na każdym komputerze.",
+    eventGoal: "Cel dnia osiągnięty! ⭐",
+    eventBadge: function (name) { return "Nowa odznaka: " + name + "!"; },
+    eventMission: function (text) { return "Misja wykonana: " + text + " ✓"; }
   },
   en: {
     title: "Where shall we fly?",
@@ -546,7 +610,7 @@ var I18N = {
     promptCap2Country: function (cap) { return "The capital is <span class=\"hl\">" + cap + "</span> — which country is it?"; },
     promptFlag2Cap: "Whose flag is this? What is that country's capital?",
     guestTitle: "Playing without an account",
-    guestDesc: "Progress is saved only in this browser. Sign in with Google to keep it on every computer and choose your avatar.",
+    guestDesc: "Progress is saved only in this browser. Sign in with Google to keep it on every computer, choose your avatar and earn badges, missions and a daily goal.",
     loginGoogle: "Sign in with Google",
     accountLoading: "Connecting to your account…",
     accountDesc: "Progress is saved to your account ✓",
@@ -556,18 +620,32 @@ var I18N = {
     logout: "Sign out",
     avatarBtn: "Avatar",
     avatarTitle: "Choose your avatar",
-    loginInfo: "After signing in with Google you can choose your avatar, and your progress and best scores will be saved to your account — the same on every computer.",
+    loginInfo: "After signing in with Google you can choose your avatar, and your progress, best scores, daily goal, badges and missions will be saved to your account — the same on every computer.",
     avatarAccountNote: "Your avatar is saved to your account — you will see it on every computer.",
     close: "Close",
     resetTitle: "Reset results and statistics",
-    resetDesc: "This deletes all progress, levels and best scores from your account. Your avatar stays. This cannot be undone.",
+    resetDesc: "This deletes all progress, levels, best scores, badges and missions from your account. Your avatar and daily goal stay. This cannot be undone.",
     resetBtn: "Reset results and statistics",
     resetConfirm: "Are you sure? All progress and best scores will disappear from your account.",
     resetYes: "Yes, reset",
     cancel: "Cancel",
     resetDone: "Reset done. You can start again from scratch! 🌱",
     loginError: "Sign-in failed. Please try again.",
-    loginDomainError: "Sign-in works on dariuszt007.github.io — open the quiz there and try again."
+    loginDomainError: "Sign-in works on dariuszt007.github.io — open the quiz there and try again.",
+    accountTitle: "Your account",
+    goalTitle: "Daily goal",
+    goalDone: "Daily goal reached! ⭐ Well done!",
+    goalLeft: function (n) { return n + (n === 1 ? " more question" : " more questions") + " to reach today's goal."; },
+    streakDays: function (n) { return "Streak: " + n + (n === 1 ? " day" : " days"); },
+    missionsTitle: "Weekly missions",
+    badgesTitle: "Badges",
+    badgesCount: function (x, y) { return x + " / " + y + " earned"; },
+    badgesNone: "Your first badge is waiting!",
+    goalSetting: "Daily goal — how many questions?",
+    goalSettingNote: "Your daily goal, badges and missions are saved to your account — the same on every computer.",
+    eventGoal: "Daily goal reached! ⭐",
+    eventBadge: function (name) { return "New badge: " + name + "!"; },
+    eventMission: function (text) { return "Mission complete: " + text + " ✓"; }
   },
   ja: {
     title: "どこへ行こう？",
@@ -646,7 +724,7 @@ var I18N = {
     promptCap2Country: function (cap) { return "首都は<span class=\"hl\">" + cap + "</span>。どこの国でしょう？"; },
     promptFlag2Cap: "この旗はどこの国でしょう？その国の首都はどこでしょう？",
     guestTitle: "アカウントなしでプレイ中",
-    guestDesc: "記録はこのブラウザだけに保存されます。Googleでログインすると、どのコンピューターでも続きから遊べて、アバターも選べます。",
+    guestDesc: "記録はこのブラウザだけに保存されます。Googleでログインすると、どのコンピューターでも続きから遊べて、アバターやバッジ、ミッション、1日の目標も使えます。",
     loginGoogle: "Googleでログイン",
     accountLoading: "アカウントに接続中…",
     accountDesc: "記録はアカウントに保存されます ✓",
@@ -656,18 +734,32 @@ var I18N = {
     logout: "ログアウト",
     avatarBtn: "アバター",
     avatarTitle: "アバターを選ぼう",
-    loginInfo: "Googleでログインするとアバターを選べます。記録と最高記録はアカウントに保存され、どのコンピューターでも同じ続きから遊べます。",
+    loginInfo: "Googleでログインするとアバターを選べます。記録・最高記録・1日の目標・バッジ・ミッションはアカウントに保存され、どのコンピューターでも同じ続きから遊べます。",
     avatarAccountNote: "アバターはアカウントに保存されています。どのコンピューターでも表示されます。",
     close: "閉じる",
     resetTitle: "結果と記録のリセット",
-    resetDesc: "アカウントの進み具合・レベル・最高記録をすべて消します。アバターはそのままです。元には戻せません。",
+    resetDesc: "アカウントの進み具合・レベル・最高記録・バッジ・ミッションをすべて消します。アバターと1日の目標はそのままです。元には戻せません。",
     resetBtn: "結果と記録をリセットする",
     resetConfirm: "本当にいいですか？進み具合と最高記録がアカウントから消えます。",
     resetYes: "はい、リセットする",
     cancel: "キャンセル",
     resetDone: "リセットしました。最初から始められます！🌱",
     loginError: "ログインできませんでした。もう一度試してね。",
-    loginDomainError: "ログインは dariuszt007.github.io で使えます。そちらでクイズを開いて、もう一度試してね。"
+    loginDomainError: "ログインは dariuszt007.github.io で使えます。そちらでクイズを開いて、もう一度試してね。",
+    accountTitle: "あなたのアカウント",
+    goalTitle: "今日の目標",
+    goalDone: "今日の目標を達成！⭐ よくやったね！",
+    goalLeft: function (n) { return "今日の目標まであと" + n + "問。"; },
+    streakDays: function (n) { return "連続" + n + "日"; },
+    missionsTitle: "今週のミッション",
+    badgesTitle: "バッジ",
+    badgesCount: function (x, y) { return y + "個中" + x + "個ゲット"; },
+    badgesNone: "最初のバッジが待っているよ！",
+    goalSetting: "今日の目標 — 何問にする？",
+    goalSettingNote: "今日の目標・バッジ・ミッションはアカウントに保存されます。どのコンピューターでも同じです。",
+    eventGoal: "今日の目標を達成！⭐",
+    eventBadge: function (name) { return "新しいバッジ：" + name + "！"; },
+    eventMission: function (text) { return "ミッション達成：" + text + " ✓"; }
   }
 };
 
@@ -703,7 +795,8 @@ var quiz = null;
    Logged out: progress and best scores live in this browser
    (localStorage), and no avatar is shown — only information about
    signing in with Google. Logged in with Google: progress, best
-   scores and the chosen avatar live on the Firebase account
+   scores, the chosen avatar and motivation (daily goal, badges,
+   missions) live on the Firebase account
    (Firestore users/{uid}), so they follow the player to any computer.
    Choosing an avatar and resetting results exist only for
    logged-in users. */
@@ -726,12 +819,13 @@ function loadBestData() {
 var bestData = loadBestData();
 var account = { user: null, state: "loading", cloudReady: false, saveState: "", msg: "" };
 function storeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-/* Single save point for mastery + best scores + avatar. */
+/* Single save point for mastery + best scores + avatar + motivation. */
 function saveProgress() {
   if (account.user && account.cloudReady) { scheduleCloudSave(); return; }
   storeSet("geoquiz-mastery", JSON.stringify(mastery));
   storeSet("geoquiz-best", JSON.stringify(bestData));
   storeSet("geoquiz-avatar", avatarId);
+  if (typeof motivation !== "undefined") storeSet("geoquiz-motivation", JSON.stringify(motivation));
 }
 function t() { return I18N[lang]; }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -923,6 +1017,489 @@ function skillPillsHTML(iso) {
   return '<span class="skill-pills">' + pills + "</span>" +
     (notes.length ? '<span class="confirm-note">' + notes.join("<br>") + "</span>" : "");
 }
+/* ---------- motivation: daily goal, badges, weekly missions ----------
+   Stored together with the rest of the progress: in this browser
+   while signed out (silently — nothing is shown before Google
+   sign-in, exactly like the avatar), and while signed in in the
+   SAME Firestore document users/{uid} as one extra field
+   "motivation". No new collections, rules or console settings are
+   needed: the published rules already let the owner read and write
+   that one document. On sign-in the guest motivation merges into
+   the account, like mastery and best scores, and the local copy is
+   cleared so nothing merges twice.
+   motivation = {
+     goal: 5|10|20,                  questions per day
+     days: { "YYYY-MM-DD": { q, good, conts:{}, skills:{},
+             mastered:[iso...], perfect, goal:0|1 } },
+     badges: { badgeId: "YYYY-MM-DD" },
+     missionsCounted: { "mondayDate:missionId": "YYYY-MM-DD" },
+     missionsDone: n, perfectTotal: n
+   }
+   Weekly missions are chosen deterministically from the Monday of
+   the current week, so every device shows the same three missions
+   without storing the assignment; progress comes from that week's
+   day statistics. Day statistics are kept for the last 90 days. */
+function blankMotivation() {
+  return { goal: 10, days: {}, badges: {}, missionsCounted: {}, missionsDone: 0, perfectTotal: 0 };
+}
+function normalizeMotivation(m) {
+  var out = blankMotivation();
+  if (!m || typeof m !== "object") return out;
+  if ([5, 10, 20].indexOf(m.goal) >= 0) out.goal = m.goal;
+  if (m.days && typeof m.days === "object") out.days = m.days;
+  if (m.badges && typeof m.badges === "object") out.badges = m.badges;
+  if (m.missionsCounted && typeof m.missionsCounted === "object") out.missionsCounted = m.missionsCounted;
+  out.missionsDone = m.missionsDone | 0;
+  out.perfectTotal = m.perfectTotal | 0;
+  return out;
+}
+function loadMotivation() {
+  try { return normalizeMotivation(JSON.parse(storeGet("geoquiz-motivation") || "null")); }
+  catch (e) { return blankMotivation(); }
+}
+var motivation = loadMotivation();
+function dayStats(dateStr, create) {
+  var d = motivation.days[dateStr];
+  if (!d) {
+    if (!create) return { q: 0, good: 0, conts: {}, skills: {}, mastered: [], perfect: 0, goal: 0 };
+    d = { q: 0, good: 0, conts: {}, skills: {}, mastered: [], perfect: 0, goal: 0 };
+    motivation.days[dateStr] = d;
+  }
+  if (!d.conts) d.conts = {};
+  if (!d.skills) d.skills = {};
+  if (!Array.isArray(d.mastered)) d.mastered = [];
+  return d;
+}
+function pruneDays() {
+  var keys = Object.keys(motivation.days).sort();
+  while (keys.length > 90) delete motivation.days[keys.shift()];
+}
+function dateAdd(dateStr, delta) {
+  var p = dateStr.split("-");
+  var d = new Date(+p[0], +p[1] - 1, +p[2] + delta);
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+function mondayOf(dateStr) {
+  var p = dateStr.split("-");
+  var dow = (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7; /* Mon=0 */
+  return dateAdd(dateStr, -dow);
+}
+/* Consecutive played days up to today (or yesterday, while today is
+   still ahead of the player). */
+function currentStreak() {
+  var today = todayStr();
+  var cur = dayStats(today).q > 0 ? today : dateAdd(today, -1);
+  var n = 0;
+  while (dayStats(cur).q > 0) { n++; cur = dateAdd(cur, -1); }
+  return n;
+}
+function longestStreak() {
+  var days = Object.keys(motivation.days).filter(function (d) {
+    return motivation.days[d].q > 0;
+  }).sort();
+  var best = 0, run = 0, prev = null;
+  days.forEach(function (d) {
+    run = (prev && dateAdd(prev, 1) === d) ? run + 1 : 1;
+    if (run > best) best = run;
+    prev = d;
+  });
+  return best;
+}
+function motivationStats() {
+  var totalCorrect = 0;
+  Object.keys(mastery).forEach(function (iso) { totalCorrect += mastery[iso].correct || 0; });
+  var contMastered = {}, skillMasteredN = {}, goalDays = 0;
+  CONT_ORDER.slice(0, 6).forEach(function (c) { contMastered[c] = masteredCount(c); });
+  SKILLS.forEach(function (sk) { skillMasteredN[sk] = skillMasteredCount("WORLD", sk); });
+  Object.keys(motivation.days).forEach(function (d) { if (motivation.days[d].goal) goalDays++; });
+  return {
+    totalCorrect: totalCorrect,
+    masteredTotal: masteredCount("WORLD"),
+    contMastered: contMastered,
+    skillMastered: skillMasteredN,
+    longestStreak: longestStreak(),
+    goalDays: goalDays,
+    perfectTotal: motivation.perfectTotal,
+    missionsDone: motivation.missionsDone
+  };
+}
+function contBadge(cont, icon, color, name) {
+  return {
+    id: "cont-" + cont, icon: icon, color: color,
+    check: function (s) { return s.contMastered[cont] >= poolFor(cont).length; },
+    name: name,
+    desc: {
+      pl: "Opanuj wszystkie kraje: " + { EU: "Europa", AS: "Azja", AF: "Afryka", NA: "Ameryka Północna", SA: "Ameryka Południowa", OC: "Oceania" }[cont],
+      en: "Master every country in " + { EU: "Europe", AS: "Asia", AF: "Africa", NA: "North America", SA: "South America", OC: "Oceania" }[cont],
+      ja: { EU: "ヨーロッパ", AS: "アジア", AF: "アフリカ", NA: "北アメリカ", SA: "南アメリカ", OC: "オセアニア" }[cont] + "の国をぜんぶ覚えよう"
+    }
+  };
+}
+var BADGES = [
+  { id: "good10", icon: "🌱", color: "#d8f3e3",
+    check: function (s) { return s.totalCorrect >= 10; },
+    name: { pl: "Pierwsze kroki", en: "First steps", ja: "はじめの一歩" },
+    desc: { pl: "10 dobrych odpowiedzi", en: "10 correct answers", ja: "10問正解" } },
+  { id: "good100", icon: "💯", color: "#ffe3e3",
+    check: function (s) { return s.totalCorrect >= 100; },
+    name: { pl: "Setka!", en: "One hundred!", ja: "100問！" },
+    desc: { pl: "100 dobrych odpowiedzi", en: "100 correct answers", ja: "100問正解" } },
+  { id: "good500", icon: "🚀", color: "#e3f0fd",
+    check: function (s) { return s.totalCorrect >= 500; },
+    name: { pl: "Rakieta wiedzy", en: "Knowledge rocket", ja: "知識ロケット" },
+    desc: { pl: "500 dobrych odpowiedzi", en: "500 correct answers", ja: "500問正解" } },
+  { id: "master1", icon: "⭐", color: "#fff3bf",
+    check: function (s) { return s.masteredTotal >= 1; },
+    name: { pl: "Pierwszy opanowany kraj", en: "First mastered country", ja: "はじめて覚えた国" },
+    desc: { pl: "Opanuj 1 kraj całkowicie (mapa, flaga i stolica)",
+            en: "Fully master 1 country (map, flag and capital)",
+            ja: "1か国をぜんぶ覚えよう（地図・国旗・首都）" } },
+  { id: "master10", icon: "🌍", color: "#d3f4f2",
+    check: function (s) { return s.masteredTotal >= 10; },
+    name: { pl: "Odkrywca", en: "Explorer", ja: "探検家" },
+    desc: { pl: "10 krajów opanowanych całkowicie", en: "10 countries fully mastered", ja: "10か国をぜんぶ覚えよう" } },
+  { id: "master50", icon: "🗺️", color: "#e9e2fb",
+    check: function (s) { return s.masteredTotal >= 50; },
+    name: { pl: "Wielki podróżnik", en: "Great traveller", ja: "大旅行家" },
+    desc: { pl: "50 krajów opanowanych całkowicie", en: "50 countries fully mastered", ja: "50か国をぜんぶ覚えよう" } },
+  { id: "master195", icon: "👑", color: "#fff3bf",
+    check: function (s) { return s.masteredTotal >= COUNTRIES.length; },
+    name: { pl: "Mistrz Świata", en: "World master", ja: "世界マスター" },
+    desc: { pl: "Wszystkie 195 państw opanowanych", en: "All 195 countries mastered", ja: "195か国ぜんぶ覚えよう" } },
+  contBadge("EU", "🏰", "#e3f0fd", { pl: "Mistrz Europy", en: "Master of Europe", ja: "ヨーロッパマスター" }),
+  contBadge("AS", "🐼", "#d8f3e3", { pl: "Mistrz Azji", en: "Master of Asia", ja: "アジアマスター" }),
+  contBadge("AF", "🦁", "#fff1e6", { pl: "Mistrz Afryki", en: "Master of Africa", ja: "アフリカマスター" }),
+  contBadge("NA", "🦅", "#ffe3e3", { pl: "Mistrz Ameryki Północnej", en: "Master of North America", ja: "北アメリカマスター" }),
+  contBadge("SA", "🦜", "#d3f4f2", { pl: "Mistrz Ameryki Południowej", en: "Master of South America", ja: "南アメリカマスター" }),
+  contBadge("OC", "🐨", "#e9e2fb", { pl: "Mistrz Oceanii", en: "Master of Oceania", ja: "オセアニアマスター" }),
+  { id: "cap50", icon: "🏛️", color: "#fff3bf",
+    check: function (s) { return s.skillMastered.capital >= 50; },
+    name: { pl: "Mistrz stolic", en: "Capital master", ja: "首都マスター" },
+    desc: { pl: "Stolice 50 krajów opanowane", en: "Capitals of 50 countries mastered", ja: "50か国の首都を覚えよう" } },
+  { id: "flag50", icon: "🚩", color: "#ffe3e3",
+    check: function (s) { return s.skillMastered.flag >= 50; },
+    name: { pl: "Mistrz flag", en: "Flag master", ja: "国旗マスター" },
+    desc: { pl: "Flagi 50 krajów opanowane", en: "Flags of 50 countries mastered", ja: "50か国の国旗を覚えよう" } },
+  { id: "map50", icon: "🧭", color: "#e3f0fd",
+    check: function (s) { return s.skillMastered.map >= 50; },
+    name: { pl: "Kartograf", en: "Map master", ja: "地図マスター" },
+    desc: { pl: "Położenie 50 krajów opanowane", en: "Locations of 50 countries mastered", ja: "50か国の場所を覚えよう" } },
+  { id: "streak3", icon: "🔥", color: "#fff1e6",
+    check: function (s) { return s.longestStreak >= 3; },
+    name: { pl: "3 dni z rzędu", en: "3 days in a row", ja: "3日連続" },
+    desc: { pl: "Graj 3 dni z rzędu", en: "Play 3 days in a row", ja: "3日続けて遊ぼう" } },
+  { id: "streak7", icon: "🌈", color: "#e9e2fb",
+    check: function (s) { return s.longestStreak >= 7; },
+    name: { pl: "Tydzień odkrywcy", en: "Explorer's week", ja: "探検家の1週間" },
+    desc: { pl: "Graj 7 dni z rzędu", en: "Play 7 days in a row", ja: "7日続けて遊ぼう" } },
+  { id: "goal1", icon: "🎯", color: "#ffe3e3",
+    check: function (s) { return s.goalDays >= 1; },
+    name: { pl: "Cel dnia", en: "Daily goal", ja: "今日の目標" },
+    desc: { pl: "Osiągnij cel dnia po raz pierwszy", en: "Reach your daily goal for the first time", ja: "1日の目標をはじめて達成しよう" } },
+  { id: "goal7", icon: "🏅", color: "#fff3bf",
+    check: function (s) { return s.goalDays >= 7; },
+    name: { pl: "7 celów dnia", en: "7 daily goals", ja: "目標7回" },
+    desc: { pl: "Osiągnij cel dnia 7 razy", en: "Reach your daily goal 7 times", ja: "1日の目標を7回達成しよう" } },
+  { id: "perfect", icon: "✨", color: "#fff6df",
+    check: function (s) { return s.perfectTotal >= 1; },
+    name: { pl: "Quiz bez błędu", en: "Flawless quiz", ja: "ノーミスクイズ" },
+    desc: { pl: "Ukończ quiz (min. 10 pytań) bez błędu",
+            en: "Finish a quiz (at least 10 questions) with no mistakes",
+            ja: "10問以上のクイズをノーミスで終えよう" } },
+  { id: "missions5", icon: "🎖️", color: "#d8f3e3",
+    check: function (s) { return s.missionsDone >= 5; },
+    name: { pl: "Wykonawca misji", en: "Mission hero", ja: "ミッションヒーロー" },
+    desc: { pl: "Ukończ 5 misji tygodniowych", en: "Complete 5 weekly missions", ja: "週間ミッションを5つ達成しよう" } }
+];
+/* The three missions of the current week, picked deterministically
+   from the week's Monday so all devices agree. */
+function weekMissions() {
+  var monday = mondayOf(todayStr());
+  var seed = 0, i;
+  for (i = 0; i < monday.length; i++) seed = (seed * 31 + monday.charCodeAt(i)) >>> 0;
+  function rnd() { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; }
+  var conts = ["EU", "AS", "AF", "NA", "SA", "OC"];
+  var contA = conts[Math.floor(rnd() * conts.length)];
+  var contB = conts[Math.floor(rnd() * conts.length)];
+  if (contB === contA) contB = conts[(conts.indexOf(contA) + 1) % conts.length];
+  var skill = SKILLS[Math.floor(rnd() * SKILLS.length)];
+  var pool = [
+    { id: "questions", icon: "❓", target: 50,
+      progress: function (w) { return w.q; },
+      text: { pl: function () { return "Odpowiedz na 50 pytań w tym tygodniu"; },
+              en: function () { return "Answer 50 questions this week"; },
+              ja: function () { return "今週50問に答えよう"; } } },
+    { id: "correct", icon: "✅", target: 30,
+      progress: function (w) { return w.good; },
+      text: { pl: function () { return "Zdobądź 30 dobrych odpowiedzi"; },
+              en: function () { return "Get 30 correct answers"; },
+              ja: function () { return "30問正解しよう"; } } },
+    { id: "days", icon: "📅", target: 4,
+      progress: function (w) { return w.activeDays; },
+      text: { pl: function () { return "Graj w 4 różne dni"; },
+              en: function () { return "Play on 4 different days"; },
+              ja: function () { return "4日間遊ぼう"; } } },
+    { id: "goal", icon: "🎯", target: 3,
+      progress: function (w) { return w.goalDays; },
+      text: { pl: function () { return "Osiągnij cel dnia 3 razy"; },
+              en: function () { return "Reach your daily goal 3 times"; },
+              ja: function () { return "1日の目標を3回達成しよう"; } } },
+    { id: "master", icon: "⭐", target: 3,
+      progress: function (w) { return w.masteredTotal; },
+      text: { pl: function () { return "Opanuj 3 nowe kraje całkowicie"; },
+              en: function () { return "Fully master 3 new countries"; },
+              ja: function () { return "新しい国を3か国ぜんぶ覚えよう"; } } },
+    { id: "masterCont", icon: "🗺️", target: 2, cont: contA,
+      progress: function (w) {
+        return w.masteredIsos.filter(function (iso) {
+          return BY_ISO[iso] && BY_ISO[iso].conts.indexOf(contA) >= 0;
+        }).length;
+      },
+      text: { pl: function (m) { return "Opanuj 2 kraje całkowicie: " + t().conts[m.cont]; },
+              en: function (m) { return "Fully master 2 countries: " + t().conts[m.cont]; },
+              ja: function (m) { return t().conts[m.cont] + "の国を2か国ぜんぶ覚えよう"; } } },
+    { id: "contQ", icon: "✈️", target: 20, cont: contB,
+      progress: function (w) { return w.conts[contB] || 0; },
+      text: { pl: function (m) { return "Odpowiedz na 20 pytań o kontynencie: " + t().conts[m.cont]; },
+              en: function (m) { return "Answer 20 questions about " + t().conts[m.cont]; },
+              ja: function (m) { return t().conts[m.cont] + "について20問に答えよう"; } } },
+    { id: "skillQ", icon: "🧩", target: 20, skill: skill,
+      progress: function (w) { return w.skills[skill] || 0; },
+      text: { pl: function (m) { return "Odpowiedz na 20 pytań: " + t().skills[m.skill]; },
+              en: function (m) { return "Answer 20 questions: " + t().skills[m.skill]; },
+              ja: function (m) { return t().skills[m.skill] + "の問題に20問答えよう"; } } },
+    { id: "perfect", icon: "✨", target: 1,
+      progress: function (w) { return w.perfect; },
+      text: { pl: function () { return "Ukończ quiz bez błędu (min. 10 pytań)"; },
+              en: function () { return "Finish a quiz with no mistakes (at least 10 questions)"; },
+              ja: function () { return "10問以上のクイズをノーミスで終えよう"; } } }
+  ];
+  for (i = pool.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1)), x = pool[i];
+    pool[i] = pool[j]; pool[j] = x;
+  }
+  return pool.slice(0, 3);
+}
+function weekStats() {
+  var monday = mondayOf(todayStr());
+  var w = { q: 0, good: 0, conts: {}, skills: {}, masteredIsos: [],
+            masteredTotal: 0, perfect: 0, goalDays: 0, activeDays: 0 };
+  for (var i = 0; i < 7; i++) {
+    var d = motivation.days[dateAdd(monday, i)];
+    if (!d) continue;
+    w.q += d.q || 0; w.good += d.good || 0; w.perfect += d.perfect || 0;
+    if (d.goal) w.goalDays++;
+    if (d.q > 0) w.activeDays++;
+    Object.keys(d.conts || {}).forEach(function (c) { w.conts[c] = (w.conts[c] || 0) + d.conts[c]; });
+    Object.keys(d.skills || {}).forEach(function (sk) { w.skills[sk] = (w.skills[sk] || 0) + d.skills[sk]; });
+    (d.mastered || []).forEach(function (iso) {
+      if (w.masteredIsos.indexOf(iso) < 0) w.masteredIsos.push(iso);
+    });
+  }
+  w.masteredTotal = w.masteredIsos.length;
+  return w;
+}
+function missionsState() {
+  var w = weekStats();
+  return weekMissions().map(function (m) {
+    var p = Math.min(m.target, m.progress(w));
+    return { mission: m, progress: p, done: p >= m.target };
+  });
+}
+/* Award newly earned badges and count newly completed missions.
+   Returns celebration events; saving happens here when something
+   changed. Safe to call often (home screen, after each answer). */
+function checkMotivation() {
+  var events = [], changed = false;
+  function awardBadges() {
+    var stats = motivationStats();
+    BADGES.forEach(function (b) {
+      if (!motivation.badges[b.id] && b.check(stats)) {
+        motivation.badges[b.id] = todayStr();
+        changed = true;
+        events.push({ type: "badge", badge: b });
+      }
+    });
+  }
+  awardBadges();
+  var monday = mondayOf(todayStr()), missionDone = false;
+  missionsState().forEach(function (ms) {
+    var key = monday + ":" + ms.mission.id;
+    if (ms.done && !motivation.missionsCounted[key]) {
+      motivation.missionsCounted[key] = todayStr();
+      motivation.missionsDone++;
+      changed = true; missionDone = true;
+      events.push({ type: "mission", mission: ms.mission });
+    }
+  });
+  if (missionDone) awardBadges(); /* the missions badge may unlock now */
+  /* Forget counted missions from long ago (the total stays). */
+  var cutoff = dateAdd(monday, -56);
+  Object.keys(motivation.missionsCounted).forEach(function (k) {
+    if (k.split(":")[0] < cutoff) { delete motivation.missionsCounted[k]; changed = true; }
+  });
+  if (changed) saveProgress();
+  return events;
+}
+/* One answered question towards the daily goal and the missions. */
+function recordMotivationAnswer(iso, good, qmode, cont, becameMastered) {
+  var d = dayStats(todayStr(), true);
+  d.q++;
+  if (good) d.good++;
+  if (cont) d.conts[cont] = (d.conts[cont] || 0) + 1;
+  (QMODE_SKILLS[qmode] || []).forEach(function (sk) {
+    d.skills[sk] = (d.skills[sk] || 0) + 1;
+  });
+  if (becameMastered && d.mastered.indexOf(iso) < 0) d.mastered.push(iso);
+  var events = [];
+  if (!d.goal && d.q >= motivation.goal) {
+    d.goal = 1;
+    events.push({ type: "goal" });
+  }
+  pruneDays();
+  events = events.concat(checkMotivation());
+  saveProgress();
+  return events;
+}
+function recordPerfectQuiz() {
+  var d = dayStats(todayStr(), true);
+  d.perfect++;
+  motivation.perfectTotal++;
+  pruneDays();
+  var events = checkMotivation();
+  saveProgress();
+  return events;
+}
+/* Signed-in only, like choosing an avatar. */
+function setGoal(n) {
+  if (!account.user || [5, 10, 20].indexOf(n) < 0) return;
+  motivation.goal = n;
+  var d = dayStats(todayStr());
+  if (d.q >= n && !d.goal && motivation.days[todayStr()]) {
+    motivation.days[todayStr()].goal = 1;
+  }
+  checkMotivation();
+  saveProgress();
+  renderMotivation();
+  renderAccountModal();
+}
+/* Merge guest motivation into the account copy on sign-in. Counters
+   sum (the guest copy is cleared afterwards, so nothing counts
+   twice); badges keep the earliest date; the account's goal wins. */
+function mergeMotivation(cloudRaw, guestRaw) {
+  var a = normalizeMotivation(cloudRaw), b = normalizeMotivation(guestRaw);
+  var out = blankMotivation();
+  out.goal = (cloudRaw && [5, 10, 20].indexOf(cloudRaw.goal) >= 0) ? cloudRaw.goal : b.goal;
+  [a, b].forEach(function (src) {
+    Object.keys(src.days).forEach(function (date) {
+      var d = src.days[date], o = out.days[date];
+      if (!o) {
+        o = { q: 0, good: 0, conts: {}, skills: {}, mastered: [], perfect: 0, goal: 0 };
+        out.days[date] = o;
+      }
+      o.q += d.q || 0; o.good += d.good || 0; o.perfect += d.perfect || 0;
+      if (d.goal) o.goal = 1;
+      Object.keys(d.conts || {}).forEach(function (c) { o.conts[c] = (o.conts[c] || 0) + d.conts[c]; });
+      Object.keys(d.skills || {}).forEach(function (sk) { o.skills[sk] = (o.skills[sk] || 0) + d.skills[sk]; });
+      (d.mastered || []).forEach(function (iso) {
+        if (o.mastered.indexOf(iso) < 0) o.mastered.push(iso);
+      });
+    });
+    Object.keys(src.badges).forEach(function (id) {
+      if (!out.badges[id] || src.badges[id] < out.badges[id]) out.badges[id] = src.badges[id];
+    });
+    Object.keys(src.missionsCounted).forEach(function (k) {
+      if (!out.missionsCounted[k]) out.missionsCounted[k] = src.missionsCounted[k];
+    });
+  });
+  out.missionsDone = Math.max(a.missionsDone, b.missionsDone,
+                              Object.keys(out.missionsCounted).length);
+  out.perfectTotal = a.perfectTotal + b.perfectTotal;
+  var keys = Object.keys(out.days).sort();
+  while (keys.length > 90) delete out.days[keys.shift()];
+  return out;
+}
+/* ----- motivation UI (shown only while signed in) ----- */
+function motBarHTML(pct, cls) {
+  pct = Math.max(0, Math.min(100, pct));
+  return '<div class="mot-bar ' + (cls || "") + '"><div style="width:' + pct + '%"></div></div>';
+}
+function missionRowHTML(ms) {
+  var m = ms.mission;
+  return '<div class="mission-row' + (ms.done ? " done" : "") + '">' +
+    '<span class="mission-ic" aria-hidden="true">' + m.icon + "</span>" +
+    '<span class="mission-main"><span class="mission-text">' + esc(m.text[lang](m)) + "</span>" +
+    motBarHTML(ms.progress / m.target * 100, "mission") + "</span>" +
+    '<span class="mission-count">' + (ms.done ? "✓" : ms.progress + " / " + m.target) + "</span></div>";
+}
+function earnedBadges() {
+  return BADGES.filter(function (b) { return motivation.badges[b.id]; });
+}
+function renderMotivation() {
+  var panel = $("motivation-panel");
+  if (!panel) return;
+  if (!account.user) { panel.innerHTML = ""; return; }
+  var today = dayStats(todayStr());
+  var goal = motivation.goal, done = today.q >= goal;
+  var streak = currentStreak();
+  var earned = earnedBadges();
+  panel.innerHTML =
+    '<section class="mot-panel">' +
+    '<div class="mot-head"><span class="mot-title">🎯 ' + esc(t().goalTitle) + "</span>" +
+    (streak ? '<span class="mot-streak">🔥 ' + esc(t().streakDays(streak)) + "</span>" : "") +
+    "</div>" +
+    '<div class="mot-goal-row">' + motBarHTML(today.q / goal * 100, done ? "done" : "") +
+    '<span class="mot-goal-count">' + today.q + " / " + goal + "</span>" +
+    '<span class="mot-star' + (done ? " on" : "") + '" aria-hidden="true">★</span></div>' +
+    '<p class="mot-note">' + esc(done ? t().goalDone : t().goalLeft(goal - today.q)) + "</p>" +
+    '<div class="mot-head sub"><span class="mot-title">🗺️ ' + esc(t().missionsTitle) + "</span></div>" +
+    missionsState().map(missionRowHTML).join("") +
+    '<button type="button" class="mot-badges" id="mot-badges-btn">' +
+    '<span class="mot-badges-icons">' +
+    (earned.length
+      ? earned.slice(-6).map(function (b) {
+          return '<span class="badge-mini" title="' + esc(b.name[lang]) + '">' + b.icon + "</span>";
+        }).join("")
+      : '<span class="mot-note" style="margin:0">' + esc(t().badgesNone) + "</span>") +
+    "</span>" +
+    '<span class="mot-badges-text">🏅 ' + esc(t().badgesTitle) + " · " +
+    esc(t().badgesCount(earned.length, BADGES.length)) + "</span>" +
+    '<span class="mot-chev" aria-hidden="true">›</span></button>' +
+    "</section>";
+  var btn = $("mot-badges-btn");
+  if (btn) btn.addEventListener("click", openAccountModal);
+}
+function badgeCellHTML(b) {
+  var earnedOn = motivation.badges[b.id];
+  return '<div class="badge-cell ' + (earnedOn ? "on" : "locked") + '">' +
+    '<span class="b-ic" style="background:' + b.color + '" aria-hidden="true">' + b.icon + "</span>" +
+    '<span class="b-name">' + esc(b.name[lang]) + "</span>" +
+    '<span class="b-desc">' + esc(earnedOn ? "✓ " + earnedOn : b.desc[lang]) + "</span></div>";
+}
+/* Celebration notes in the answer feedback / end screen. Signed-in
+   only: guests earn silently and see everything after signing in. */
+function motivationEventsHTML(events) {
+  if (!account.user || !events || !events.length) return "";
+  return events.map(function (e) {
+    if (e.type === "goal")
+      return '<div><span class="mot-event goal">🎯 ' + esc(t().eventGoal) + "</span></div>";
+    if (e.type === "badge")
+      return '<div><span class="mot-event badge">' + e.badge.icon + " " +
+             esc(t().eventBadge(e.badge.name[lang])) + "</span></div>";
+    if (e.type === "mission")
+      return '<div><span class="mot-event mission">🗺️ ' +
+             esc(t().eventMission(e.mission.text[lang](e.mission))) + "</span></div>";
+    return "";
+  }).join("");
+}
+function goalLineHTML() {
+  if (!account.user) return "";
+  var today = dayStats(todayStr());
+  return '<p class="mot-note center">🎯 ' + esc(t().goalTitle) + ": " +
+         today.q + " / " + motivation.goal +
+         (today.q >= motivation.goal ? " ★" : "") + "</p>";
+}
+
 /* Neighbours from shared border arcs in the Natural Earth geometry. */
 var NEIGHBORS = {};
 (function () {
@@ -1526,6 +2103,7 @@ function showScreen(name) {
 function bestKey() { return sel.cont + "|" + sel.mode + "|" + sel.len; }
 function loadBest() { return bestData; }
 function renderHome() {
+  checkMotivation(); /* award anything already earned, silently */
   document.documentElement.lang = lang;
   $("home-globe").setAttribute("aria-label", t().home);
   $("home-globe").setAttribute("title", t().home);
@@ -1978,7 +2556,11 @@ function answer(iso, replay) {
     var skillsHere = QMODE_SKILLS[mode] || [];
     var before = {};
     skillsHere.forEach(function (sk) { before[sk] = skillLevel(target.iso, sk); });
+    var wasMastered = isMastered(target.iso);
     recordResult(target.iso, good, mode);
+    quiz.current.motEvents = recordMotivationAnswer(
+      target.iso, good, mode, quiz.cont,
+      good && !wasMastered && isMastered(target.iso));
     quiz.current.levelNotes = [];
     if (good) skillsHere.forEach(function (sk) {
       var s = skillOf(target.iso, sk);
@@ -1991,6 +2573,7 @@ function answer(iso, replay) {
     quiz.correct++; quiz.streak++;
       quiz.score += 100 + Math.min(50, (quiz.streak - 1) * 10);
       confettiBurst(70);
+      if (account.user && quiz.current.motEvents && quiz.current.motEvents.length) confettiBurst(150);
     } else {
       quiz.streak = 0;
       quiz.mistakes.push(target);
@@ -2026,6 +2609,7 @@ function answer(iso, replay) {
         ? '<div><span class="mastered-badge">' + esc(t().skillMasteredNote(t().skills[n.skill])) + "</span></div>"
         : '<span class="confirm-note">' + esc(t().confirmLater(t().skills[n.skill])) + "</span>";
     }).join("") +
+    motivationEventsHTML(quiz.current.motEvents) +
     (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
     '</div><div class="fb-map">' + mapBoxHTML(quiz.cont, target.iso, { expand: true }) + "</div></div>" +
     '<button type="button" class="next-btn" id="next-btn">' +
@@ -2062,6 +2646,12 @@ function renderEnd() {
     }
   }
 
+  var motEvents = [];
+  if (!quiz.perfectCounted && !quiz.retry && total >= 10 && c === total) {
+    quiz.perfectCounted = true;
+    motEvents = recordPerfectQuiz();
+  }
+
   var mistakesHTML = "";
   if (quiz.mistakes.length) {
     mistakesHTML = '<div class="mistakes"><h3>' + esc(t().mistakes) + "</h3>" +
@@ -2080,6 +2670,8 @@ function renderEnd() {
     '<div class="end-points">' + esc(t().points(quiz.score)) + "</div>" +
     "<p style=\"font-size:19px;font-weight:700;margin:12px 0 0\">" + esc(praise) + "</p>" +
     (isRecord ? '<div><span class="record">' + esc(t().record) + "</span></div>" : "") +
+    motivationEventsHTML(motEvents) +
+    goalLineHTML() +
     mistakesHTML +
     '<div class="end-btns">' +
     (quiz.mistakes.length ? '<button type="button" class="end-btn green wide" id="retry-btn">' + esc(t().retryMistakes) + " (" + quiz.mistakes.length + ")</button>" : "") +
@@ -2202,7 +2794,7 @@ function confettiBurst(n) {
 
 
 /* ---------- account: Google sign-in + Firestore sync ----------
-   One document per player: users/{uid} = { mastery, best, avatar }.
+   One document per player: users/{uid} = { mastery, best, avatar, motivation }.
    Firestore rules let a signed-in user read/write only their own doc.
    On sign-in, whatever progress this browser had as a guest is merged
    into the account (per skill the higher level wins) and the local
@@ -2325,6 +2917,7 @@ function renderAccount() {
   if (login) login.addEventListener("click", loginGoogle);
   var logout = $("logout-btn");
   if (logout) logout.addEventListener("click", logoutGoogle);
+  renderMotivation();
 }
 
 function openAccountModal() {
@@ -2354,8 +2947,18 @@ function renderAccountModal() {
       '<img src="' + AVATAR_DATA[id] + '" alt="">' +
       '<span class="av-name">' + esc(AVATAR_NAMES[id][lang]) + "</span></button>";
   }).join("");
-  var html = '<div class="modal-head"><h2>' + esc(t().avatarTitle) + "</h2>" +
+  var html = '<div class="modal-head"><h2>' + esc(t().accountTitle) + "</h2>" +
     '<button type="button" class="modal-close" id="modal-close" aria-label="' + esc(t().close) + '">✕</button></div>' +
+    '<h3 class="modal-sec">🏅 ' + esc(t().badgesTitle) + " · " +
+    esc(t().badgesCount(earnedBadges().length, BADGES.length)) + "</h3>" +
+    '<div class="badge-grid">' + BADGES.map(badgeCellHTML).join("") + "</div>" +
+    '<h3 class="modal-sec">🎯 ' + esc(t().goalSetting) + "</h3>" +
+    '<div class="goal-opts">' + [5, 10, 20].map(function (n) {
+      return '<button type="button" class="goal-opt' + (motivation.goal === n ? " on" : "") +
+        '" data-goal="' + n + '" aria-pressed="' + (motivation.goal === n) + '">' + n + "</button>";
+    }).join("") + "</div>" +
+    '<p class="modal-note">' + esc(t().goalSettingNote) + "</p>" +
+    '<h3 class="modal-sec">' + esc(t().avatarTitle) + "</h3>" +
     '<div class="avatar-grid">' + grid + "</div>" +
     '<p class="modal-note">' + esc(t().avatarAccountNote) + "</p>";
   html += '<div class="modal-actions">' +
@@ -2376,6 +2979,9 @@ function renderAccountModal() {
   $("modal-close").addEventListener("click", closeAccountModal);
   sheet.querySelectorAll("[data-avatar]").forEach(function (b) {
     b.addEventListener("click", function () { pickAvatar(b.getAttribute("data-avatar")); });
+  });
+  sheet.querySelectorAll("[data-goal]").forEach(function (b) {
+    b.addEventListener("click", function () { setGoal(parseInt(b.getAttribute("data-goal"), 10)); });
   });
   var mo = $("modal-logout");
   if (mo) mo.addEventListener("click", function () { closeAccountModal(); logoutGoogle(); });
@@ -2398,6 +3004,9 @@ function resetProgress() {
   if (!account.user || !account.cloudReady) return false;
   mastery = {};
   bestData = {};
+  var keepGoal = motivation.goal;
+  motivation = blankMotivation();
+  motivation.goal = keepGoal;
   resetArmed = false;
   closeAccountModal();
   saveCloudNow();
@@ -2425,6 +3034,7 @@ function saveCloudNow() {
   return cloudDoc().set({
     mastery: cloneJSON(mastery),
     best: cloneJSON(bestData),
+    motivation: cloneJSON(motivation),
     avatar: avatarId,
     name: account.user.displayName || "",
     email: account.user.email || "",
@@ -2443,9 +3053,11 @@ function loadCloud(user) {
   persistenceReady.then(function () { return cloudDoc().get(); }).then(function (snap) {
     if (!account.user || account.user.uid !== user.uid) return;
     var cloud = snap.exists ? (snap.data() || {}) : {};
-    var guestHad = Object.keys(mastery).length > 0 || Object.keys(bestData).length > 0;
+    var guestHad = Object.keys(mastery).length > 0 || Object.keys(bestData).length > 0 ||
+                   Object.keys(motivation.days).length > 0 || Object.keys(motivation.badges).length > 0;
     mastery = mergeMastery(cloud.mastery || {}, mastery);
     bestData = mergeBest(cloud.best || {}, bestData);
+    motivation = mergeMotivation(cloud.motivation, motivation);
     if (cloud.avatar) avatarId = validAvatar(cloud.avatar);
     account.cloudReady = true;
     account.state = "in";
@@ -2456,6 +3068,7 @@ function loadCloud(user) {
     storeRemove("geoquiz-mastery");
     storeRemove("geoquiz-best");
     storeRemove("geoquiz-avatar");
+    storeRemove("geoquiz-motivation");
     saveCloudNow();
     renderHome();
     if (!$("screen-progress").classList.contains("hidden")) renderProgress();
@@ -2492,6 +3105,7 @@ function handleAuth(user) {
     mastery = loadMastery();
     bestData = loadBestData();
     avatarId = validAvatar(storeGet("geoquiz-avatar"));
+    motivation = loadMotivation();
     renderHome();
     if (!$("screen-progress").classList.contains("hidden")) renderProgress();
   }
@@ -2621,6 +3235,19 @@ window.__geoquiz = {
   mergeBest: mergeBest,
   pickAvatar: pickAvatar,
   resetProgress: resetProgress,
+  motivation: function () { return motivation; },
+  missions: function () {
+    return missionsState().map(function (ms) {
+      return { id: ms.mission.id, progress: ms.progress,
+               target: ms.mission.target, done: ms.done,
+               text: ms.mission.text[lang](ms.mission) };
+    });
+  },
+  badgesEarned: function () { return Object.keys(motivation.badges); },
+  badgesTotal: BADGES.length,
+  setGoal: setGoal,
+  checkMotivation: checkMotivation,
+  mergeMotivation: mergeMotivation,
   weightFor: weightFor,
   record: recordResult,
   neighbors: neighborsOf,
