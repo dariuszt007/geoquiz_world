@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
 /* top bar */
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .globe-btn{display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:transparent;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
 .globe-btn:active{transform:scale(.94)}
 .globe{width:42px;height:42px;flex:0 0 auto;display:block}
@@ -349,17 +349,18 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .goal-opt{flex:1;border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px;font-size:17px;font-weight:800;min-height:48px}
 .goal-opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:reduce){.mot-bar>div{transition:none}}
-/* country search (home + learn): collapsed to a small round 🔎 icon
-   button on the right; tapping it expands the pill field + live results
-   (flag, name, capital, continent), tapping the icon again (or ✕)
-   collapses it back. The home card reuses .info-card/.fb-grid */
-.search-box{margin:12px 0 6px;display:flex;flex-direction:column;align-items:flex-end}
-.search-field{display:flex;align-items:center;gap:6px;width:100%;overflow:hidden;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 7px 5px 5px;box-shadow:var(--shadow);transition:width .25s ease}
-.search-box:not(.open) .search-field{width:54px;height:54px;padding:0;justify-content:center}
-.search-box:not(.open) .search-field input{flex:0 0 0;width:0;min-width:0;opacity:0;pointer-events:none}
-.search-box:not(.open) .search-clear,.search-box:not(.open) .search-results{display:none}
+/* country search (home + learn): the round 🔎 button sits in the top
+   bar opposite the globe, so it takes no row of its own; tapping it
+   expands the pill field + live results (flag, name, capital,
+   continent) under the top bar, tapping it again (or ✕) collapses it
+   back. The home card reuses .info-card/.fb-grid */
+.search-box{display:none;margin:8px 0 10px;flex-direction:column}
+.search-box.open{display:flex;animation:searchpop .18s ease-out}
+@keyframes searchpop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.search-field{display:flex;align-items:center;gap:6px;width:100%;overflow:hidden;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 7px 5px 18px;box-shadow:var(--shadow)}
 .search-field:focus-within{border-color:var(--ink)}
-.search-toggle{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.search-toggle{flex:0 0 auto;width:52px;height:52px;border:3px solid var(--line);border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+.search-toggle[aria-expanded="true"]{border-color:var(--ink)}
 .search-toggle:active{transform:scale(.94)}
 .search-toggle:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .search-field input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:19px;font-weight:700;color:var(--ink);min-height:48px;padding:0}
@@ -381,8 +382,7 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .search-card-close{position:absolute;top:10px;right:10px;width:42px;height:42px;border:2px solid var(--line);border-radius:50%;background:#eef5fd;font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
 .search-learn-btn{margin-top:14px}
 #home-search-card{width:100%}
-#screen-learn .search-box{margin:0 0 12px}
-@media(prefers-reduced-motion:reduce){.search-field{transition:none}}
+@media(prefers-reduced-motion:reduce){.search-box.open{animation:none}}
 .hidden{display:none!important}
 </style>
 </head>
@@ -393,20 +393,20 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
     <button type="button" class="globe-btn" id="home-globe" aria-label="Ekran główny" title="Ekran główny">
       <svg class="globe" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#7cc7ee"/><path d="M10 18c4-5 10-6 13-3 2 2 0 5-3 6s-7 1-9 4-4-4-1-7zM28 26c4-2 9 0 10 3 1 4-3 8-7 8s-6-3-6-6 1-4 3-5zM15 33c2-1 5 0 5 2s-2 4-4 3-3-4-1-5z" fill="#37c978"/><ellipse cx="24" cy="24" rx="10" ry="21" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/><path d="M3.5 24h41" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/></svg>
     </button>
+    <button type="button" class="search-toggle" id="top-search-toggle" aria-expanded="false" aria-controls="top-search-input top-search-results" aria-label="Szukaj kraju" title="Szukaj kraju lub stolicy…">🔎</button>
+  </div>
+  <div class="search-box" id="top-search">
+    <div class="search-field">
+      <input type="search" id="top-search-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" tabindex="-1" aria-hidden="true">
+      <button type="button" class="search-clear" id="top-search-clear" aria-label="Wyczyść wyszukiwanie">✕</button>
+    </div>
+    <div class="search-results" id="top-search-results"></div>
   </div>
 
   <!-- HOME -->
   <main id="screen-home">
     <div class="account-bar" id="account-bar"></div>
-    <div class="search-box" id="home-search">
-      <div class="search-field">
-        <button type="button" class="search-toggle" id="home-search-toggle" aria-expanded="false" aria-controls="home-search-input home-search-results" aria-label="Szukaj kraju">🔎</button>
-        <input type="search" id="home-search-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" tabindex="-1" aria-hidden="true">
-        <button type="button" class="search-clear" id="home-search-clear">✕</button>
-      </div>
-      <div class="search-results" id="home-search-results"></div>
-      <div id="home-search-card"></div>
-    </div>
+    <div id="home-search-card"></div>
     <div id="motivation-panel"></div>
     <h1 id="home-title"></h1>
     <p class="sub" id="home-sub"></p>
@@ -2201,10 +2201,19 @@ var MODE_ICONS = {
 var MODE_BG = { map: "#e0f2fd", flag: "#ffe3e3", capital: "#fff3bf", reverse: "#d3f4f2", mixed: "#e9e2fb" };
 var HOME_MODES = ["map", "flag", "capital", "reverse", "mixed"];
 
+var currentScreen = "home";
 function showScreen(name) {
   ["home", "quiz", "end", "learn", "progress"].forEach(function (n) {
     $("screen-" + n).classList.toggle("hidden", n !== name);
   });
+  /* The 🔎 in the top bar belongs to the home and learn screens only —
+     no searching mid-quiz. Moving to another screen collapses the
+     field (the typed text is kept for the next opening). */
+  var searchHere = name === "home" || name === "learn";
+  $("top-search-toggle").classList.toggle("hidden", !searchHere);
+  $("top-search").classList.toggle("hidden", !searchHere);
+  if (name !== currentScreen) collapseTopSearch();
+  currentScreen = name;
   window.scrollTo(0, 0);
 }
 
@@ -2303,7 +2312,6 @@ function countryInfoHTML(c, withMap) {
 function openLearn(cont, iso) {
   learn = { cont: cont, tab: "map", selected: iso || null,
             zoom: !!(iso && isSmall(iso, cont)), mapDirty: false, cardIdx: 0,
-            searchQ: "", searchOpen: false, searchExpanded: false,
             order: sortedPool(cont).map(function (c) { return c.iso; }) };
   renderLearn();
   showScreen("learn");
@@ -2336,8 +2344,7 @@ function renderLearn() {
     '<button type="button" data-tab="cards" class="' + (learn.tab === "cards" ? "on" : "") + '">' + esc(t().tabCards) + "</button></div>";
   var body = "";
   if (learn.tab === "map") {
-    body = searchBoxHTML("learn", learn.searchQ, learn.searchExpanded) +
-      '<p class="learn-hint">' + esc(t().tapCountry) + " " + esc(t().tapSmall) + "</p>" +
+    body = '<p class="learn-hint">' + esc(t().tapCountry) + " " + esc(t().tapSmall) + "</p>" +
       '<div class="visual">' + mapBoxHTML(learn.cont, learn.selected,
         { expand: true, interactive: true, smallDots: true, labelNames: true, noZoomTap: true,
           insetOpen: !!learn.zoom }) + "</div>" +
@@ -2365,7 +2372,6 @@ function renderLearn() {
     b.addEventListener("click", function () { learn.tab = b.getAttribute("data-tab"); renderLearn(); });
   });
   if (learn.tab === "map") {
-    bindSearchBox("learn", learn, learnSearchPick);
     bindPickMap(root, learnPick);
     /* A function, so the fullscreen map inherits the inset state as it is
        when the expand button is tapped, not as it was at render time. */
@@ -2394,11 +2400,11 @@ function renderLearn() {
 }
 
 /* ---------- country search (home + learn) ----------
-   A small round "🔎" icon in two places: on the home screen, right
-   under the account bar, and in learn mode above the continent map.
-   Tapping the icon expands the search field (and focuses it, so the
-   phone keyboard opens at once); tapping the icon again, or ✕,
-   collapses it back to the icon. Typing shows matching countries at
+   One small round "🔎" icon in the top bar, opposite the globe, so it
+   takes no row of its own on either screen. Tapping the icon expands
+   the search field under the top bar (and focuses it, so the phone
+   keyboard opens at once); tapping the icon again, or ✕, collapses it
+   back. Typing shows matching countries at
    once (flag, name, capital, continent); it searches country names
    and capitals in all three languages (PL/EN/JA, page language
    first), case-insensitively, and ignores diacritics, so "KOREA",
@@ -2470,22 +2476,6 @@ function preferredCont(c, current) {
   if (current && (current === "WORLD" || c.conts.indexOf(current) >= 0)) return current;
   return c.conts[0];
 }
-function searchBoxHTML(prefix, value, expanded) {
-  return '<div class="search-box' + (expanded ? " open" : "") + '" id="' + prefix + '-search">' +
-    '<div class="search-field">' +
-    '<button type="button" class="search-toggle" id="' + prefix + '-search-toggle" ' +
-    'aria-expanded="' + (expanded ? "true" : "false") + '" aria-controls="' + prefix +
-    '-search-input ' + prefix + '-search-results" aria-label="' + esc(t().searchLabel) +
-    '" title="' + esc(t().searchPlaceholder) + '">🔎</button>' +
-    '<input type="search" id="' + prefix + '-search-input" autocomplete="off" autocorrect="off" ' +
-    'autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="' +
-    esc(t().searchLabel) + '" placeholder="' + esc(t().searchPlaceholder) +
-    '" value="' + esc(value || "") + '"' +
-    (expanded ? "" : ' tabindex="-1" aria-hidden="true"') + '>' +
-    '<button type="button" class="search-clear" id="' + prefix + '-search-clear" aria-label="' +
-    esc(t().searchClear) + '">✕</button></div>' +
-    '<div class="search-results" id="' + prefix + '-search-results"></div></div>';
-}
 function renderSearchResults(container, q, onPick) {
   if (!foldText(q)) { container.innerHTML = ""; return; }
   var res = searchCountries(q);
@@ -2505,10 +2495,11 @@ function renderSearchResults(container, q, onPick) {
     b.addEventListener("click", function () { onPick(b.getAttribute("data-iso")); });
   });
 }
-/* state carries searchQ/searchOpen/searchExpanded (the learn object
-   itself, or homeSearch), so the typed text and the expanded/collapsed
-   state survive re-renders. searchExpanded = the field area is shown
-   (otherwise only the 🔎 icon); searchOpen = results are shown. */
+/* state carries searchQ/searchOpen/searchExpanded (the shared
+   topSearch object), so the typed text and the expanded/collapsed
+   state survive re-renders and screen changes. searchExpanded = the
+   field area is shown under the top bar (otherwise only the 🔎 icon
+   in the top bar); searchOpen = results are shown. */
 function bindSearchBox(prefix, state, onPick) {
   var box = $(prefix + "-search"), toggle = $(prefix + "-search-toggle"),
       input = $(prefix + "-search-input"), clear = $(prefix + "-search-clear"),
@@ -2583,13 +2574,26 @@ function scrollLearnMapIntoView() {
   var el = $("screen-learn").querySelector(".visual");
   if (el) el.scrollIntoView({ block: "center" });
 }
-/* home search: a tap opens the country card under the field */
-var homeSearch = { searchQ: "", searchOpen: false, searchExpanded: false, cardIso: null };
+/* The one top-bar search, shared by the home and learn screens: on
+   the home screen a tap opens the country card, in learn mode it
+   selects the country on the map (learnSearchPick below). */
+var topSearch = { searchQ: "", searchOpen: false, searchExpanded: false, cardIso: null };
+function topSearchPick(iso) {
+  if (currentScreen === "learn" && learn) learnSearchPick(iso);
+  else homeSearchPick(iso);
+}
+function collapseTopSearch() {
+  if (!topSearch || !topSearch.searchExpanded) return;
+  topSearch.searchExpanded = false;
+  topSearch.searchOpen = false;
+  if (topSearch.syncSearch) topSearch.syncSearch(false);
+}
+/* home search: a tap opens the country card under the account bar */
 function homeSearchPick(iso) {
-  homeSearch.cardIso = iso;
-  homeSearch.searchOpen = false;
-  homeSearch.searchExpanded = false;
-  if (homeSearch.syncSearch) homeSearch.syncSearch(false);
+  topSearch.cardIso = iso;
+  topSearch.searchOpen = false;
+  topSearch.searchExpanded = false;
+  if (topSearch.syncSearch) topSearch.syncSearch(false);
   renderSearchCard();
   var card = $("home-search-card");
   if (card && card.firstChild) card.firstChild.scrollIntoView({ block: "start" });
@@ -2597,8 +2601,8 @@ function homeSearchPick(iso) {
 function renderSearchCard() {
   var holder = $("home-search-card");
   if (!holder) return;
-  if (!homeSearch.cardIso) { holder.innerHTML = ""; return; }
-  var c = BY_ISO[homeSearch.cardIso];
+  if (!topSearch.cardIso) { holder.innerHTML = ""; return; }
+  var c = BY_ISO[topSearch.cardIso];
   var cont = preferredCont(c, sel.cont);
   var note = c.note && NOTES[c.note] ? NOTES[c.note][lang] : null;
   holder.innerHTML = '<section class="info-card search-card" aria-live="polite">' +
@@ -2614,7 +2618,7 @@ function renderSearchCard() {
     '<button type="button" class="next-btn search-learn-btn" id="search-learn-btn">' +
     esc(t().showInLearn) + "</button></section>";
   $("search-card-close").addEventListener("click", function () {
-    homeSearch.cardIso = null; renderSearchCard();
+    topSearch.cardIso = null; renderSearchCard();
   });
   $("search-learn-btn").addEventListener("click", function () {
     sel.cont = cont;
@@ -2623,8 +2627,8 @@ function renderSearchCard() {
   });
 }
 function refreshSearchLabels() {
-  var input = $("home-search-input"), clear = $("home-search-clear"),
-      toggle = $("home-search-toggle");
+  var input = $("top-search-input"), clear = $("top-search-clear"),
+      toggle = $("top-search-toggle");
   if (!input) return;
   input.placeholder = t().searchPlaceholder;
   input.setAttribute("aria-label", t().searchLabel);
@@ -2633,14 +2637,14 @@ function refreshSearchLabels() {
     toggle.setAttribute("aria-label", t().searchLabel);
     toggle.setAttribute("title", t().searchPlaceholder);
   }
-  if (homeSearch.searchExpanded && homeSearch.searchOpen) {
-    renderSearchResults($("home-search-results"), homeSearch.searchQ, homeSearchPick);
+  if (topSearch.searchExpanded && topSearch.searchOpen) {
+    renderSearchResults($("top-search-results"), topSearch.searchQ, topSearchPick);
   }
-  if (homeSearch.cardIso) renderSearchCard();
+  if (topSearch.cardIso) renderSearchCard();
 }
-function bindHomeSearch() {
-  homeSearch.onClear = function () { homeSearch.cardIso = null; renderSearchCard(); };
-  bindSearchBox("home", homeSearch, homeSearchPick);
+function bindTopSearch() {
+  topSearch.onClear = function () { topSearch.cardIso = null; renderSearchCard(); };
+  bindSearchBox("top", topSearch, topSearchPick);
 }
 /* learn search: a tap selects the country on the current map,
    switching continent when the country belongs to another one */
@@ -2655,8 +2659,9 @@ function learnSearchPick(iso) {
   learn.tab = "map";
   learn.selected = iso;
   learn.zoom = isSmall(iso, cont);
-  learn.searchOpen = false;
-  learn.searchExpanded = false;
+  topSearch.searchOpen = false;
+  topSearch.searchExpanded = false;
+  if (topSearch.syncSearch) topSearch.syncSearch(false);
   renderLearn();
   scrollLearnMapIntoView();
 }
@@ -3715,7 +3720,7 @@ $("start-btn").addEventListener("click", function () { startQuiz(sel.cont, sel.m
 $("learn-btn").addEventListener("click", function () { openLearn(sel.cont); });
 $("progress-btn").addEventListener("click", function () { openProgress(sel.cont); });
 $("back-btn").addEventListener("click", function () { renderHome(); showScreen("home"); });
-bindHomeSearch();
+bindTopSearch();
 renderHome();
 initAccount();
 
