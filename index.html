@@ -109,8 +109,8 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .mapbox.inset-open .map-hint{display:none}
 .inset{position:absolute;left:10px;bottom:10px;width:min(62%,340px);border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#bae2f8,#78beeb);box-shadow:0 6px 18px rgba(20,51,92,.35);z-index:6;transform-origin:bottom left;animation:insetpop .18s ease-out}
 @keyframes insetpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
-.inset svg{display:block;width:100%;height:auto}
-.inset .ilab{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:4px 6px 4px 14px;line-height:1.2}
+.inset svg,.cr-mini svg{display:block;width:100%;height:auto}
+.inset .ilab,.cr-mini .ilab{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:4px 6px 4px 14px;line-height:1.2}
 .inset-close{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
 .inset-close:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .flagbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 6px}
@@ -173,7 +173,7 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
    the user found the pulsing dot rings distracting and oversized) */
 .hl-glow{stroke-opacity:.85}
 @media(prefers-reduced-motion:reduce){
-  .inset{animation:none}
+  .inset,.cr-mini{animation:none}
   .progress>div{transition:none}
 }
 /* fullscreen map overlay */
@@ -241,11 +241,22 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .tabs.skills button{font-size:15.5px;padding:10px 4px}
 .country-rows{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
 @media(min-width:640px){.country-rows{grid-template-columns:1fr 1fr}}
-.country-row{display:flex;gap:11px;align-items:center;background:#f4f8fc;border:2px solid #d7e4f2;border-radius:16px;padding:9px 12px}
+.country-row{display:flex;gap:11px;align-items:center;flex-wrap:wrap;background:#f4f8fc;border:2px solid #d7e4f2;border-radius:16px;padding:9px 12px}
+.country-row.open{border-color:var(--ink);box-shadow:0 6px 18px rgba(20,51,92,.18)}
+/* flag in the progress lists is a button: tapping it opens a mini map
+   thumbnail under the row showing where the country lies */
+.flag-btn{position:relative;flex:0 0 auto;padding:7px;margin:-7px -2px -7px -7px;border:0;background:transparent;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flag-btn img{width:46px}
+.flag-btn:active{transform:scale(.96)}
+.flag-btn:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.flag-zoom{position:absolute;right:1px;bottom:1px;width:21px;height:21px;border-radius:50%;background:#fff;border:2px solid var(--line);box-shadow:0 1px 4px rgba(20,51,92,.35);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cr-mini{flex:1 1 100%;margin-top:2px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#bae2f8,#78beeb);box-shadow:0 6px 18px rgba(20,51,92,.28);transform-origin:top left;animation:insetpop .18s ease-out}
+.cr-mini .ilab span{min-width:0}
+.flag-map-hint{text-align:center;font-weight:800;color:var(--ink2);font-size:15.5px;line-height:1.35;margin:0 0 14px}
 .country-row.mastered{background:#effaf2;border-color:#9adbb5}
 .country-row.practice{background:#fffaf0;border-color:#f3d98b}
 .country-row img{width:46px;flex:0 0 auto;border-radius:7px;border:2px solid var(--line);background:#fff;display:block}
-.country-row .cr-main{min-width:0}
+.country-row .cr-main{flex:1 1 0;min-width:0}
 .country-row .cr-name{font-weight:800;font-size:18px;line-height:1.15;color:var(--ink)}
 .skill-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .skill-pill{font-size:13.5px;font-weight:800;border-radius:999px;padding:2px 10px;border:2px solid;line-height:1.35;white-space:nowrap}
@@ -453,6 +464,8 @@ var I18N = {
     tapHint: "🔍 Dotknij czerwonego państwa",
     zoomOpen: "Pokaż powiększenie czerwonego państwa",
     zoomClose: "Zamknij powiększenie",
+    flagMapOpen: function (name) { return "Pokaż na mapie: " + name; },
+    flagMapHint: "🔍 Dotknij flagi państwa, aby zobaczyć, gdzie leży na mapie.",
     correct: ["Brawo! 🎉", "Świetnie! ⭐", "Tak jest! 🏆", "Super! 🌟"],
     wrong: "Niestety, to nie to.",
     capitalIs: "Stolica:",
@@ -567,6 +580,8 @@ var I18N = {
     tapHint: "🔍 Tap the red country",
     zoomOpen: "Show a zoom of the red country",
     zoomClose: "Close zoom",
+    flagMapOpen: function (name) { return "Show on the map: " + name; },
+    flagMapHint: "🔍 Tap a country's flag to see where it is on the map.",
     correct: ["Bravo! 🎉", "Great job! ⭐", "That's right! 🏆", "Super! 🌟"],
     wrong: "Oops, that's not it.",
     capitalIs: "Capital:",
@@ -681,6 +696,8 @@ var I18N = {
     tapHint: "🔍 赤い国をタップしてね",
     zoomOpen: "赤い国の拡大図を表示",
     zoomClose: "拡大図を閉じる",
+    flagMapOpen: function (name) { return name + "を地図で見る"; },
+    flagMapHint: "🔍 国の旗をタップすると、地図のどこにあるか見られるよ。",
     correct: ["すごい！🎉", "よくできました！⭐", "正解！🏆", "やったね！🌟"],
     wrong: "ざんねん、ちがいます。",
     capitalIs: "首都：",
@@ -1993,10 +2010,14 @@ function buildArea(iso, cont) {
   var view = { bbox: bbox, center: center[0], proj: equirect(center[0], center[1]), expand: 0.9 };
   return { built: buildPaths(view, 1.4), bbox: bbox, center: center };
 }
-function insetHTML(iso, cont) {
+/* opts.mini renders the same zoom as a static thumbnail (progress-list
+   flag tap): full row width, labelled with the country name and capital
+   instead of just "Powiększenie". */
+function insetHTML(iso, cont, opts) {
+  opts = opts || {};
   var area = buildArea(iso, cont), built = area.built, center = area.center;
   var id = "ocean" + (++svgSeq);
-  var s = '<div class="inset"><div class="inset-map"><svg viewBox="0 0 1000 ' + built.height.toFixed(0) + '" aria-hidden="true">';
+  var s = '<div class="' + (opts.mini ? "cr-mini" : "inset") + '"><div class="inset-map"><svg viewBox="0 0 1000 ' + built.height.toFixed(0) + '" aria-hidden="true">';
   s += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
        '<stop offset="0" stop-color="#bae2f8"/><stop offset="1" stop-color="#78beeb"/></linearGradient></defs>';
   s += '<rect x="0" y="0" width="1000" height="' + built.height.toFixed(0) + '" fill="url(#' + id + ')"/>';
@@ -2011,8 +2032,12 @@ function insetHTML(iso, cont) {
   if (isSmall(iso, cont)) {
     s += hlDotHTML(built.fit.px(center[0], center[1]), built.height);
   }
-  s += '</div><div class="ilab"><span>🔍 ' + esc(t().zoom) + '</span>' +
-       '<button type="button" class="inset-close" aria-label="' + esc(t().zoomClose) + '">✕</button></div></div>';
+  var label = opts.mini
+    ? "🔍 " + esc(BY_ISO[iso].name[lang]) + " — " + esc(t().capitalIs) + " " + esc(BY_ISO[iso].capital[lang])
+    : "🔍 " + esc(t().zoom);
+  s += '</div><div class="ilab"><span>' + label + '</span>' +
+       '<button type="button" class="inset-close' + (opts.mini ? " cr-mini-close" : "") +
+       '" aria-label="' + esc(t().zoomClose) + '">✕</button></div></div>';
   return s;
 }
 
@@ -2305,8 +2330,10 @@ function renderLearn() {
 /* ---------- progress map ---------- */
 var progressCont = null;
 var progressSkill = "all"; /* "all" | "map" | "flag" | "capital" */
+var progressMini = null; /* iso whose mini map thumbnail is open in the lists */
 function openProgress(cont) {
   progressCont = cont;
+  progressMini = null;
   renderProgress();
   showScreen("progress");
 }
@@ -2348,10 +2375,15 @@ function renderProgress() {
   }
 
   var row = function (c, cls) {
-    return '<div class="country-row ' + cls + '">' +
+    var open = progressMini === c.iso;
+    return '<div class="country-row ' + cls + (open ? " open" : "") + '">' +
+      '<button type="button" class="flag-btn" data-flag-map="' + c.iso +
+      '" aria-expanded="' + open + '" aria-label="' + esc(t().flagMapOpen(c.name[lang])) + '">' +
       '<img loading="lazy" src="' + FLAG_DATA[c.iso] + '" alt="">' +
+      '<span class="flag-zoom" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#14335c" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span></button>' +
       '<div class="cr-main"><div class="cr-name">' + esc(c.name[lang]) + "</div>" +
-      skillPillsHTML(c.iso) + "</div></div>";
+      skillPillsHTML(c.iso) + "</div>" +
+      (open ? insetHTML(c.iso, cont, { mini: true }) : "") + "</div>";
   };
   var listHTML = function (title, list, cls, emptyText, first) {
     return '<h3 style="margin:' + (first ? "0" : "20px") + ' 0 6px;font-size:20px">' +
@@ -2397,6 +2429,7 @@ function renderProgress() {
           esc(k === "all" ? t().skillAll : t().skills[k]) + "</button>";
       }).join("") + "</div>" +
     '<section class="info-card">' +
+      '<p class="flag-map-hint">' + esc(t().flagMapHint) + "</p>" +
       listHTML(t().masteredList, mastered, "mastered", t().noneYet, true) +
       listHTML(t().practiceList, practice, "practice", t().emptyList, false) +
       listHTML(t().unknownList, unknown, "", t().emptyList, false) +
@@ -2404,7 +2437,7 @@ function renderProgress() {
   $("progress-back").addEventListener("click", function () { renderHome(); showScreen("home"); });
   $("screen-progress").querySelectorAll("[data-pcont]").forEach(function (b) {
     b.addEventListener("click", function () {
-      progressCont = b.getAttribute("data-pcont"); renderProgress();
+      progressCont = b.getAttribute("data-pcont"); progressMini = null; renderProgress();
     });
   });
   $("screen-progress").querySelectorAll("[data-pskill]").forEach(function (b) {
@@ -2415,6 +2448,28 @@ function renderProgress() {
       window.scrollTo(0, y);
     });
   });
+  /* Flag tap toggles the mini map thumbnail under that country's row
+     (only one open at a time); the ✕ in its label bar closes it too.
+     Scroll position is kept so the tapped flag stays where it was, and
+     focus returns to the flag button after the re-render. */
+  var toggleMini = function (iso) {
+    var y = window.scrollY;
+    progressMini = progressMini === iso ? null : iso;
+    renderProgress();
+    window.scrollTo(0, y);
+    var mini = $("screen-progress").querySelector(".cr-mini");
+    if (mini) {
+      var r = mini.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) window.scrollBy(0, r.bottom - window.innerHeight + 12);
+    }
+    var btn = $("screen-progress").querySelector('[data-flag-map="' + iso + '"]');
+    if (btn) btn.focus({ preventScroll: true });
+  };
+  $("screen-progress").querySelectorAll("[data-flag-map]").forEach(function (b) {
+    b.addEventListener("click", function () { toggleMini(b.getAttribute("data-flag-map")); });
+  });
+  var miniClose = $("screen-progress").querySelector(".cr-mini-close");
+  if (miniClose) miniClose.addEventListener("click", function () { toggleMini(progressMini); });
   bindExpand($("screen-progress"), { greenSet: green, yellowSet: yellow, paleAll: true });
 }
 
