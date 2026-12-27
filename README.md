@@ -8,5 +8,6 @@ An interactive geography quiz for children: all 195 countries, continents, count
 
 - Dokładne granice państw z danych Natural Earth 1:10 000 000.
 - Małe państwa: czerwona pulsująca kropka i powiększenie okolicy po dotknięciu.
-- Tryb Nauka, powtórki błędów, mapa postępów, pytania „w drugą stronę”.
+- Tryb Nauka, powtórki błędów, pytania „w drugą stronę”.
+- Mapa postępów osobno dla położenia na mapie, flag i stolic: poziomy „poznaje / prawie umie / opanowane”, przy czym „opanowane” wymaga 3 dobrych odpowiedzi, w tym jednej innego dnia.
 - Jeden plik `index.html` (flagi wbudowane), działa też offline po wczytaniu. Postępy zapisują się na urządzeniu.

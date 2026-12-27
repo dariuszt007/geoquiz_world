@@ -219,10 +219,37 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .chip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15.5px;min-height:44px}
 .chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
-.country-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.country-chip{display:inline-flex;align-items:center;gap:7px;background:#e2f7e9;border:2px solid #9adbb5;border-radius:999px;padding:5px 13px 5px 6px;font-weight:800;font-size:15px}
-.country-chip img{width:30px;border-radius:5px;border:1.5px solid var(--line);background:#fff;display:block}
-.country-chip.practice{background:#fff6df;border-color:#f3d98b}
+.progress-hint{font-size:16px;font-weight:700;color:var(--ink);margin:12px 0 0;text-align:center;line-height:1.4}
+.skills-note{background:#fff6df;border:2px solid #f3d98b;border-radius:14px;padding:11px 14px;font-weight:700;font-size:15.5px;line-height:1.4;color:#5c4300;margin:14px 0 0;text-align:left}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;margin:12px 0 2px;font-weight:800;font-size:15px;color:var(--ink)}
+.legend .dot{display:inline-block;width:16px;height:16px;border-radius:5px;border:2px solid #fff;box-shadow:0 1px 4px rgba(20,51,92,.4);vertical-align:-2px;margin-right:7px}
+.skill-bar-row{margin:12px 0}
+.skill-bar-row:first-child{margin-top:2px}
+.skill-bar-row:last-child{margin-bottom:2px}
+.skill-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.skill-bar-head .sb-count{font-size:17px;white-space:nowrap}
+.progress-bar.pb-map>div{background:linear-gradient(90deg,#4dabf7,#1d7fb8)}
+.progress-bar.pb-flag>div{background:linear-gradient(90deg,#ff8787,#e03131)}
+.progress-bar.pb-capital>div{background:linear-gradient(90deg,#ffd43b,#f08c00)}
+.tabs.skills{margin:16px 0 0}
+.tabs.skills button{font-size:15.5px;padding:10px 4px}
+.country-rows{display:grid;grid-template-columns:1fr;gap:9px;margin-top:8px}
+@media(min-width:640px){.country-rows{grid-template-columns:1fr 1fr}}
+.country-row{display:flex;gap:11px;align-items:center;background:#f4f8fc;border:2px solid #d7e4f2;border-radius:16px;padding:9px 12px}
+.country-row.mastered{background:#effaf2;border-color:#9adbb5}
+.country-row.practice{background:#fffaf0;border-color:#f3d98b}
+.country-row img{width:46px;flex:0 0 auto;border-radius:7px;border:2px solid var(--line);background:#fff;display:block}
+.country-row .cr-main{min-width:0}
+.country-row .cr-name{font-weight:800;font-size:18px;line-height:1.15;color:var(--ink)}
+.skill-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.skill-pill{font-size:13.5px;font-weight:800;border-radius:999px;padding:2px 10px;border:2px solid;line-height:1.35;white-space:nowrap}
+.skill-pill.done{background:#d8f3e3;border-color:#1d9e57;color:#0e5c32}
+.skill-pill.practice{background:#fff0bf;border-color:#e3ac00;color:#6e4d00}
+.skill-pill.unseen{background:#eef2f7;border-color:#b9cbdd;color:#2c4a6b}
+.skill-pill.learning{background:#e3f0fd;border-color:#74b3e8;color:#144a7a}
+.skill-pill.seen0{background:#fdeeda;border-color:#e8a04c;color:#7a4a00}
+.confirm-note{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:#6e4d00;line-height:1.35}
+.sb-almost{font-size:14px;font-weight:700;color:var(--ink2);margin-top:2px}
 .find-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:2px solid var(--line);background:#eef5fd;border-radius:16px;padding:13px;font-size:17px;font-weight:800;min-height:52px}
 .bigcapital{font-size:clamp(34px,8vw,52px);font-weight:800;text-align:center;line-height:1.1;padding:26px 6px}
 .hidden{display:none!important}
@@ -359,10 +386,21 @@ var I18N = {
     cardOf: function (i, n) { return "Fiszka " + i + " / " + n; },
     mastered: "Opanowane ✓",
     progressTitle: function (c) { return "Postępy: " + c; },
-    masteredCount: function (x, y, p) { return x + " / " + y + " państw opanowanych (" + p + "%)"; },
-    masteredHint: "Państwo robi się zielone po 2 dobrych odpowiedziach z rzędu. Państwa, które mylisz, quiz pokazuje częściej, a opanowane rzadziej.",
-    masteredList: "Już opanowane:", practiceList: "Do poćwiczenia:",
+    masteredCount: function (x, y, p) { return x + " / " + y + " państw opanowanych całkowicie (" + p + "%)"; },
+    masteredHint: "Każdą umiejętność — położenie na mapie, flagę i stolicę — liczymy osobno, na poziomach: ○○○ niepoznane → ●○○ poznaje (1 dobra odpowiedź) → ●●○ prawie umie (2 dobre) → ●●● opanowane (3 dobre, w tym co najmniej jedna innego dnia niż pierwsza — zgadywanie jednego dnia nie wystarczy). Błąd cofa tylko o jeden poziom. Państwa na niższych poziomach quiz pokazuje częściej, opanowane rzadziej, ale wracają do kontroli.",
+    masteredList: "Już opanowane", practiceList: "Do poćwiczenia", unknownList: "Jeszcze niepoznane",
     noneYet: "Jeszcze żadne — zagraj w quiz!",
+    emptyList: "Nic tu nie ma.",
+    skillAll: "Wszystkie",
+    skills: { map: "Mapa", flag: "Flagi", capital: "Stolice" },
+    legend: { all: "Wszystkie 3 opanowane ✓", some: "Prawie umie (poziom 2+)", none: "Dopiero poznaje / niepoznane" },
+    levels: ["niepoznane", "poznaje", "prawie umie", "opanowane"],
+    level0Seen: "jeszcze nie umie",
+    confirmLater: function (sk) { return "⏳ " + sk + ": prawie umie — potwierdź innego dnia, aby opanować."; },
+    confirmToday: function (sk) { return "⭐ " + sk + ": jedna dobra odpowiedź dziś = opanowane!"; },
+    skillMasteredNote: function (sk) { return "●●● " + sk + ": opanowane ✓"; },
+    almostCount: function (n) { return "Prawie umie (poziom 2): " + n; },
+    skillsNote: "Nowość: mapę, flagi i stolice liczymy osobno od teraz. Wcześniejsze postępy zostały zachowane jako postęp ogólny, ale nie rozdzielamy ich wstecz na umiejętności — dlatego na początku listy umiejętności mogą wyglądać na puste.",
     promptFind: function (name) { return "Wskaż na mapie: <span class=\"hl\">" + name + "</span>"; },
     findHint: "Dotknij państwo na mapie.",
     findHintSmall: "Dotknij państwo na mapie. Małe państwa mają granatową kropkę.",
@@ -424,10 +462,21 @@ var I18N = {
     cardOf: function (i, n) { return "Card " + i + " / " + n; },
     mastered: "Mastered ✓",
     progressTitle: function (c) { return "Progress: " + c; },
-    masteredCount: function (x, y, p) { return x + " / " + y + " countries mastered (" + p + "%)"; },
-    masteredHint: "A country turns green after 2 correct answers in a row. Countries you mix up appear more often, mastered ones less often.",
-    masteredList: "Already mastered:", practiceList: "To practise:",
+    masteredCount: function (x, y, p) { return x + " / " + y + " countries fully mastered (" + p + "%)"; },
+    masteredHint: "Each skill — place on the map, flag and capital — is tracked separately in levels: ○○○ not seen yet → ●○○ learning (1 correct answer) → ●●○ almost there (2 correct) → ●●● mastered (3 correct, at least one of them on a different day than the first — guessing it all in one day is not enough). A mistake drops you only one level. Lower-level countries appear more often; mastered ones less often, but they come back for a check.",
+    masteredList: "Already mastered", practiceList: "To practise", unknownList: "Not seen yet",
     noneYet: "None yet — play the quiz!",
+    emptyList: "Nothing here.",
+    skillAll: "All",
+    skills: { map: "Map", flag: "Flags", capital: "Capitals" },
+    legend: { all: "All 3 mastered ✓", some: "Almost there (level 2+)", none: "Just learning / not seen yet" },
+    levels: ["not seen yet", "learning", "almost there", "mastered"],
+    level0Seen: "not yet",
+    confirmLater: function (sk) { return "⏳ " + sk + ": almost there — answer correctly on another day to master it."; },
+    confirmToday: function (sk) { return "⭐ " + sk + ": one correct answer today = mastered!"; },
+    skillMasteredNote: function (sk) { return "●●● " + sk + ": mastered ✓"; },
+    almostCount: function (n) { return "Almost there (level 2): " + n; },
+    skillsNote: "New: map, flags and capitals are now tracked separately. Earlier progress is kept as overall progress, but it isn't split into skills after the fact — so the skill lists may look empty at first.",
     promptFind: function (name) { return "Point to it on the map: <span class=\"hl\">" + name + "</span>"; },
     findHint: "Tap the country on the map.",
     findHintSmall: "Tap the country on the map. Small countries have a navy dot.",
@@ -489,10 +538,21 @@ var I18N = {
     cardOf: function (i, n) { return "カード " + i + " / " + n; },
     mastered: "覚えた ✓",
     progressTitle: function (c) { return "進み具合：" + c; },
-    masteredCount: function (x, y, p) { return y + "か国中 " + x + "か国を覚えた（" + p + "%）"; },
-    masteredHint: "2回続けて正解すると国が緑色になるよ。まちがえた国は多めに、覚えた国は少なめに出るよ。",
-    masteredList: "覚えた国：", practiceList: "練習中の国：",
+    masteredCount: function (x, y, p) { return y + "か国中 " + x + "か国をぜんぶ覚えた（" + p + "%）"; },
+    masteredHint: "地図の場所・国旗・首都は、それぞれ別々にレベルで記録するよ。○○○ まだ出ていない → ●○○ 覚えかけ（1回正解）→ ●●○ あと少し（2回正解）→ ●●● 覚えた（3回正解、そのうち少なくとも1回は最初の正解とは別の日。同じ日に当てずっぽうで当てても覚えたことにはならないよ）。まちがえると1レベルだけ下がるよ。レベルの低い国は多めに、覚えた国は少なめに出るけど、確認のためにまた出てくるよ。",
+    masteredList: "覚えた国", practiceList: "練習中の国", unknownList: "まだ出ていない国",
     noneYet: "まだないよ。クイズをやってみよう！",
+    emptyList: "ありません。",
+    skillAll: "すべて",
+    skills: { map: "地図", flag: "国旗", capital: "首都" },
+    legend: { all: "3つとも覚えた ✓", some: "あと少し（レベル2以上）", none: "学習中・まだ" },
+    levels: ["まだ出ていない", "覚えかけ", "あと少し", "覚えた"],
+    level0Seen: "まだ覚えていない",
+    confirmLater: function (sk) { return "⏳ " + sk + "：あと少し！別の日にもう一度正解したら覚えたことになるよ。"; },
+    confirmToday: function (sk) { return "⭐ " + sk + "：今日1回正解したら覚えたことになるよ！"; },
+    skillMasteredNote: function (sk) { return "●●● " + sk + "：覚えた ✓"; },
+    almostCount: function (n) { return "あと少し（レベル2）：" + n + "か国"; },
+    skillsNote: "新しく、地図・国旗・首都を別々に記録するようになりました。これまでの記録は全体の記録として残っていますが、さかのぼって技能ごとに分けることはしません。そのため、はじめは技能ごとのリストが空っぽに見えることがあります。",
     promptFind: function (name) { return "地図で指してね：<span class=\"hl\">" + name + "</span>"; },
     findHint: "地図の国をタップしてね。",
     findHintSmall: "地図の国をタップしてね。小さい国には紺色の点があるよ。",
@@ -539,38 +599,187 @@ function shuffle(a) {
 }
 
 /* ---------- mastery memory (on this device) ----------
-   A country counts as mastered after 2 correct answers in a row; a wrong
-   answer breaks the streak. The quiz weights its questions so countries
-   that get mixed up come up more often and mastered ones less often. */
+   Three skills are tracked separately for every country: its place on
+   the map, its flag and its capital. Each skill has a level:
+     0  not seen yet
+     1  learning      — after 1 correct answer
+     2  almost there  — after 2 correct answers
+     3  mastered      — after 3 correct answers, at least one of them
+                        on a different calendar day (device-local date)
+                        than the first correct answer of the series.
+   So guessing a country three times in one day never masters it: at
+   level 2 a correct answer promotes to 3 only when its day differs
+   from "first", the day the series began. A wrong answer drops the
+   skill by ONE level (3→2, 2→1, 1→0), never straight to zero; only
+   dropping to 0 clears the series ("first"/"days" reset), so after
+   3→2 the next correct answer on a day other than "first" — in
+   practice any later day — restores level 3, and after 2→1 two more
+   correct answers (the last on a day other than "first") are needed.
+   "days" stores the local dates of the correct answers of the current
+   series (capped, first day always kept). A country is fully mastered
+   when all three skills are at level 3. The quiz weights questions by
+   level: lower levels come up more often, level 3 rarely but still
+   returns for a check; a level-2 skill that can be confirmed today
+   (series began before today) is boosted, one that must wait for
+   another day is shown less often today.
+   Migration: records saved before levels existed keep every counter.
+   A per-skill streak of 2+ becomes level 2 ("almost there"), streak 1
+   becomes level 1; their correct-answer dates are unknown, so the
+   series is treated as beginning on migration day — level 3 then
+   still needs a correct answer on a later day, nothing is granted
+   retroactively. Records from before skills existed keep their
+   overall counters as overall progress; per-skill levels start at 0. */
+var SKILLS = ["map", "flag", "capital"];
+/* Which skills each question type exercises. "Flag → capital" counts
+   towards both flags and capitals. */
+var QMODE_SKILLS = {
+  map: ["map"], find: ["map"],
+  flag: ["flag"],
+  capital: ["capital"], cap2country: ["capital"],
+  flag2cap: ["flag", "capital"]
+};
+/* Which skills a whole quiz mode can ask about (for question weighting). */
+var MODE_SKILLS = {
+  map: ["map"], flag: ["flag"], capital: ["capital"],
+  reverse: SKILLS, mixed: SKILLS
+};
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+var todayOverride = null; /* test hook: pretend it is another day */
+function todayStr() {
+  if (todayOverride) return todayOverride;
+  var d = new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+}
+function blankSkill() {
+  return { seen: 0, correct: 0, wrong: 0, streak: 0, lvl: 0, first: null, days: [] };
+}
+function migrateSkill(s) {
+  if (!s) return blankSkill();
+  if (typeof s.lvl !== "number") {
+    s.lvl = s.streak >= 2 ? 2 : (s.streak === 1 ? 1 : 0);
+    s.first = s.lvl > 0 ? todayStr() : null;
+    s.days = [];
+  }
+  if (!Array.isArray(s.days)) s.days = [];
+  if (s.lvl > 0 && !s.first) s.first = s.days[0] || todayStr();
+  if (s.lvl === 0) { s.first = null; if (!s.days.length) s.days = []; }
+  return s;
+}
 function loadMastery() {
-  try { return JSON.parse(storeGet("geoquiz-mastery") || "{}"); } catch (e) { return {}; }
+  var data;
+  try { data = JSON.parse(storeGet("geoquiz-mastery") || "{}"); } catch (e) { data = {}; }
+  var changed = false;
+  Object.keys(data).forEach(function (iso) {
+    var m = data[iso];
+    if (m && m.sk) Object.keys(m.sk).forEach(function (skill) {
+      if (typeof m.sk[skill].lvl !== "number") changed = true;
+      m.sk[skill] = migrateSkill(m.sk[skill]);
+    });
+  });
+  if (changed) storeSet("geoquiz-mastery", JSON.stringify(data));
+  return data;
 }
 var mastery = loadMastery();
 function masteryOf(iso) { return mastery[iso] || { seen: 0, correct: 0, wrong: 0, streak: 0 }; }
-function isMastered(iso) { return masteryOf(iso).streak >= 2; }
-function recordResult(iso, good) {
+function skillOf(iso, skill) {
+  var m = mastery[iso];
+  return (m && m.sk && m.sk[skill]) ? migrateSkill(m.sk[skill]) : blankSkill();
+}
+function skillLevel(iso, skill) { return skillOf(iso, skill).lvl || 0; }
+function skillMastered(iso, skill) { return skillLevel(iso, skill) >= 3; }
+/* Level 2 whose correct answers so far all fell on the first day:
+   mastery still needs a correct answer on another day. */
+function awaitingConfirm(s) {
+  return s.lvl === 2 && s.days.length > 0 &&
+    s.days.every(function (d) { return d === s.first; });
+}
+function masteredSkillsCount(iso) {
+  return SKILLS.filter(function (s) { return skillMastered(iso, s); }).length;
+}
+function isMastered(iso) { return masteredSkillsCount(iso) === SKILLS.length; }
+/* True while some country still has only pre-skills (overall) progress. */
+function hasLegacyMastery() {
+  return Object.keys(mastery).some(function (iso) {
+    var m = mastery[iso];
+    return m && m.seen > 0 && !m.sk;
+  });
+}
+function recordResult(iso, good, qmode) {
   var m = masteryOf(iso);
   m.seen++; if (good) { m.correct++; m.streak++; } else { m.wrong++; m.streak = 0; }
+  if (!m.sk) m.sk = {};
+  (QMODE_SKILLS[qmode] || []).forEach(function (skill) {
+    var s = migrateSkill(m.sk[skill] || blankSkill());
+    s.seen++;
+    if (good) {
+      s.correct++; s.streak++;
+      var today = todayStr();
+      if (s.lvl === 0) { s.lvl = 1; s.first = today; s.days = [today]; }
+      else if (s.lvl === 1) { s.lvl = 2; s.days.push(today); }
+      else if (s.lvl === 2) {
+        s.days.push(today);
+        if (today !== s.first) s.lvl = 3; /* confirmed on another day */
+      } else { s.days.push(today); }      /* level 3 stays */
+      if (s.days.length > 12) s.days = [s.days[0]].concat(s.days.slice(-11));
+    } else {
+      s.wrong++; s.streak = 0;
+      if (s.lvl > 0) s.lvl--;             /* one level down, not to zero */
+      if (s.lvl === 0) { s.first = null; s.days = []; }
+    }
+    m.sk[skill] = s;
+  });
   mastery[iso] = m;
   storeSet("geoquiz-mastery", JSON.stringify(mastery));
 }
 function masteredCount(cont) {
   return poolFor(cont).filter(function (c) { return isMastered(c.iso); }).length;
 }
-function weightFor(iso) {
-  var m = masteryOf(iso);
-  if (isMastered(iso)) return 0.6;                 /* mastered: rarer */
-  if (m.seen && m.streak === 0) return 5;          /* mixed up last time: often */
-  if (m.streak === 1) return 2.5;                  /* one more to master it */
-  return 3;                                        /* never seen */
+function skillMasteredCount(cont, skill) {
+  return poolFor(cont).filter(function (c) { return skillMastered(c.iso, skill); }).length;
 }
-function weightedQueue(pool, n) {
+function skillWeight(iso, skill) {
+  var s = skillOf(iso, skill), lvl = s.lvl || 0;
+  if (lvl >= 3) return 0.5;                        /* mastered: rare check */
+  if (lvl === 2) {
+    if (s.first && s.first < todayStr()) return 3.5; /* can confirm today */
+    if (awaitingConfirm(s)) return 1;              /* must wait a day */
+    return 2.5;
+  }
+  if (lvl === 1) return 3;
+  return s.seen ? 5 : 3.5;                         /* mixed up / unseen */
+}
+function weightFor(iso, mode) {
+  var skills = MODE_SKILLS[mode] || SKILLS;
+  return Math.max.apply(null, skills.map(function (s) { return skillWeight(iso, s); }));
+}
+function weightedQueue(pool, n, mode) {
   return pool.map(function (c) {
-    return { c: c, key: Math.pow(Math.random(), 1 / weightFor(c.iso)) };
+    return { c: c, key: Math.pow(Math.random(), 1 / weightFor(c.iso, mode)) };
   }).sort(function (a, b) { return b.key - a.key; })
     .slice(0, n).map(function (x) { return x.c; });
 }
-
+/* Three skill marks for one country: level dots + level word, plus a
+   note when a level-2 skill still needs confirmation on another day
+   (or can be confirmed today). */
+var LEVEL_DOTS = ["○○○", "●○○", "●●○", "●●●"];
+function skillPillsHTML(iso) {
+  var notes = [];
+  var pills = SKILLS.map(function (skill) {
+    var s = skillOf(iso, skill), lvl = s.lvl || 0;
+    var cls = ["unseen", "learning", "practice", "done"][lvl];
+    if (lvl === 0 && s.seen) cls = "seen0";
+    var word = (lvl === 0 && s.seen) ? t().level0Seen : t().levels[lvl];
+    if (awaitingConfirm(s)) {
+      notes.push(esc(s.first === todayStr()
+        ? t().confirmLater(t().skills[skill])
+        : t().confirmToday(t().skills[skill])));
+    }
+    return '<span class="skill-pill ' + cls + '">' + esc(t().skills[skill]) +
+      " " + LEVEL_DOTS[lvl] + " · " + esc(word) + "</span>";
+  }).join("");
+  return '<span class="skill-pills">' + pills + "</span>" +
+    (notes.length ? '<span class="confirm-note">' + notes.join("<br>") + "</span>" : "");
+}
 /* Neighbours from shared border arcs in the Natural Earth geometry. */
 var NEIGHBORS = {};
 (function () {
@@ -994,6 +1203,7 @@ function mapSVG(cont, highlightIso, opts) {
     var member = isMember(p.iso, cont);
     var fill;
     if (opts.greenSet && p.iso && opts.greenSet[p.iso]) fill = "#35b558";
+    else if (opts.yellowSet && p.iso && opts.yellowSet[p.iso]) fill = "#f2c531";
     else if (member) fill = (highlightIso || opts.paleAll) ? paleColor(p.color) : p.color;
     else fill = (highlightIso || opts.paleAll) ? "#dbe4ef" : "#cbd5e1";
     var attrs = "";
@@ -1116,7 +1326,7 @@ function mapBoxHTML(cont, highlightIso, opts) {
   opts = opts || {};
   var inner = mapSVG(cont, highlightIso, {
     dot: true, interactive: opts.interactive, labelNames: opts.labelNames,
-    greenSet: opts.greenSet, paleAll: opts.paleAll
+    greenSet: opts.greenSet, yellowSet: opts.yellowSet, paleAll: opts.paleAll
   });
   if (opts.smallDots) {
     var v0 = getView(cont, false);
@@ -1147,7 +1357,7 @@ function mapBoxHTML(cont, highlightIso, opts) {
     (opts.expand ? ' data-expandable="1"' : "") + ">" + inner + "</div>";
 }
 function flagHTML(c, cls) {
-  return '<img class="' + cls + '" src="\' + FLAG_DATA[c.iso] + \'" alt="' + esc(t().flagAlt(c.name[lang])) +
+  return '<img class="' + cls + '" src="' + FLAG_DATA[c.iso] + '" alt="' + esc(t().flagAlt(c.name[lang])) +
          '" onerror="this.outerHTML=\'<div class=&quot;flag-fallback&quot;>' + c.iso.toUpperCase() + '</div>\'">';
 }
 
@@ -1257,7 +1467,7 @@ function countryInfoHTML(c, withMap) {
   return '<div class="fb-grid"><div class="fb-info">' + flagHTML(c, "flag") +
     '<div class="fb-country">' + esc(c.name[lang]) + "</div>" +
     '<div class="fb-capital">' + esc(t().capitalIs) + " <b>" + esc(c.capital[lang]) + "</b></div>" +
-    (isMastered(c.iso) ? '<span class="mastered-badge">' + esc(t().mastered) + "</span>" : "") +
+    skillPillsHTML(c.iso) +
     (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
     "</div>" +
     (withMap ? '<div class="fb-map">' + mapBoxHTML(learn.cont, c.iso, { expand: true }) + "</div>" : "") +
@@ -1295,7 +1505,7 @@ function renderLearn() {
       '<div class="flash-grid">' + learn.order.map(function (iso, i) {
         var cc = BY_ISO[iso];
         return '<button type="button" class="flash-card' + (i === learn.cardIdx ? " on" : "") + '" data-card="' + i + '">' +
-          '<img loading="lazy" src="\' + FLAG_DATA[iso] + \'" alt="' + esc(t().flagAlt(cc.name[lang])) + '">' +
+          '<img loading="lazy" src="' + FLAG_DATA[iso] + '" alt="' + esc(t().flagAlt(cc.name[lang])) + '">' +
           '<span class="fc-name">' + esc(cc.name[lang]) + (isMastered(iso) ? ' <span class="fc-star">★</span>' : "") + "</span>" +
           '<span class="fc-cap">' + esc(cc.capital[lang]) + "</span></button>";
       }).join("") + "</div>";
@@ -1331,6 +1541,7 @@ function renderLearn() {
 
 /* ---------- progress map ---------- */
 var progressCont = null;
+var progressSkill = "all"; /* "all" | "map" | "flag" | "capital" */
 function openProgress(cont) {
   progressCont = cont;
   renderProgress();
@@ -1339,17 +1550,65 @@ function openProgress(cont) {
 function renderProgress() {
   if (!progressCont) return;
   var cont = progressCont, pool = poolFor(cont);
-  var green = {};
-  pool.forEach(function (c) { if (isMastered(c.iso)) green[c.iso] = 1; });
+  /* Map colours: green = all 3 skills at level 3 (mastered), yellow =
+     at least one skill at level 2+ ("almost there") but not all
+     mastered, pale = everything else (just learning / not seen yet). */
+  var green = {}, yellow = {};
+  pool.forEach(function (c) {
+    if (isMastered(c.iso)) green[c.iso] = 1;
+    else if (SKILLS.some(function (sk) { return skillLevel(c.iso, sk) >= 2; })) yellow[c.iso] = 1;
+  });
   var done = Object.keys(green).length;
   var pct = pool.length ? Math.round(done / pool.length * 100) : 0;
-  var practice = pool.filter(function (c) {
-    var m = masteryOf(c.iso); return m.seen > 0 && !isMastered(c.iso);
-  }).sort(function (a, b) { return masteryOf(b.iso).wrong - masteryOf(a.iso).wrong; });
-  var chip = function (c, cls) {
-    return '<span class="country-chip ' + cls + '"><img src="\' + FLAG_DATA[c.iso] + \'" alt="">' +
-           esc(c.name[lang]) + "</span>";
+
+  /* Lists follow the selected skill; "all" looks at the country as a
+     whole (mastered = all 3 skills, unseen = never asked about). */
+  var byName = function (a, b) { return a.name[lang].localeCompare(b.name[lang], lang); };
+  var mastered, practice, unknown;
+  if (progressSkill === "all") {
+    mastered = pool.filter(function (c) { return isMastered(c.iso); }).sort(byName);
+    practice = pool.filter(function (c) {
+      return masteryOf(c.iso).seen > 0 && !isMastered(c.iso);
+    }).sort(function (a, b) {
+      return masteryOf(b.iso).wrong - masteryOf(a.iso).wrong || byName(a, b);
+    });
+    unknown = pool.filter(function (c) { return masteryOf(c.iso).seen === 0; }).sort(byName);
+  } else {
+    var sk = progressSkill;
+    mastered = pool.filter(function (c) { return skillMastered(c.iso, sk); }).sort(byName);
+    practice = pool.filter(function (c) {
+      var s = skillOf(c.iso, sk); return s.seen > 0 && (s.lvl || 0) < 3;
+    }).sort(function (a, b) {
+      return skillOf(b.iso, sk).wrong - skillOf(a.iso, sk).wrong || byName(a, b);
+    });
+    unknown = pool.filter(function (c) { return skillOf(c.iso, sk).seen === 0; }).sort(byName);
+  }
+
+  var row = function (c, cls) {
+    return '<div class="country-row ' + cls + '">' +
+      '<img loading="lazy" src="' + FLAG_DATA[c.iso] + '" alt="">' +
+      '<div class="cr-main"><div class="cr-name">' + esc(c.name[lang]) + "</div>" +
+      skillPillsHTML(c.iso) + "</div></div>";
   };
+  var listHTML = function (title, list, cls, emptyText, first) {
+    return '<h3 style="margin:' + (first ? "0" : "20px") + ' 0 6px;font-size:20px">' +
+      esc(title) + " (" + list.length + ")</h3>" +
+      (list.length
+        ? '<div class="country-rows">' + list.map(function (c) { return row(c, cls); }).join("") + "</div>"
+        : '<p style="margin:0;font-weight:700;color:var(--ink)">' + esc(emptyText) + "</p>");
+  };
+  var skillBars = SKILLS.map(function (skill) {
+    var x = skillMasteredCount(cont, skill); /* level 3 only */
+    var almost = pool.filter(function (c) { return skillLevel(c.iso, skill) === 2; }).length;
+    var p = pool.length ? Math.round(x / pool.length * 100) : 0;
+    return '<div class="skill-bar-row"><div class="skill-bar-head"><span>' +
+      esc(t().skills[skill]) + '</span><span class="sb-count">' +
+      x + " / " + pool.length + " (" + p + "%)</span></div>" +
+      '<div class="progress-bar pb-' + skill + '"><div style="width:' + p + '%"></div></div>' +
+      (almost ? '<div class="sb-almost">' + esc(t().almostCount(almost)) + "</div>" : "") +
+      "</div>";
+  }).join("");
+
   $("screen-progress").innerHTML =
     '<div class="screen-head"><button type="button" class="back-btn" id="progress-back">' + esc(t().back) + "</button>" +
     "<h2>" + esc(t().progressTitle(t().conts[cont])) + "</h2></div>" +
@@ -1357,23 +1616,43 @@ function renderProgress() {
       return '<button type="button" class="chip' + (k === cont ? " on" : "") + '" data-pcont="' + k + '">' +
              esc(t().conts[k]) + "</button>";
     }).join("") + "</div>" +
-    '<div class="visual">' + mapBoxHTML(cont, null, { expand: true, greenSet: green, paleAll: true }) + "</div>" +
+    '<div class="visual">' + mapBoxHTML(cont, null,
+      { expand: true, greenSet: green, yellowSet: yellow, paleAll: true }) + "</div>" +
+    '<div class="legend">' +
+      '<span><span class="dot" style="background:#35b558"></span>' + esc(t().legend.all) + "</span>" +
+      '<span><span class="dot" style="background:#f2c531"></span>' + esc(t().legend.some) + "</span>" +
+      '<span><span class="dot" style="background:#dbe4ef"></span>' + esc(t().legend.none) + "</span>" +
+    "</div>" +
     '<p class="progress-count">' + esc(t().masteredCount(done, pool.length, pct)) + "</p>" +
-    '<div class="progress-bar"><div style="width:' + pct + '%"></div></div>' +
-    '<p class="learn-hint">' + esc(t().masteredHint) + "</p>" +
-    '<section class="info-card"><h3 style="margin:0 0 6px;font-size:20px">' + esc(t().masteredList) + "</h3>" +
-    (done ? '<div class="country-chips">' + pool.filter(function (c) { return green[c.iso]; })
-        .sort(function (a, b) { return a.name[lang].localeCompare(b.name[lang], lang); })
-        .map(function (c) { return chip(c, ""); }).join("") + "</div>"
-      : '<p style="margin:0;font-weight:700;color:var(--ink2)">' + esc(t().noneYet) + "</p>") +
-    (practice.length ? '<h3 style="margin:18px 0 6px;font-size:20px">' + esc(t().practiceList) + "</h3>" +
-      '<div class="country-chips">' + practice.map(function (c) { return chip(c, "practice"); }).join("") + "</div>" : "") +
+    '<section class="info-card" style="margin-top:10px">' + skillBars + "</section>" +
+    '<p class="progress-hint">' + esc(t().masteredHint) + "</p>" +
+    (hasLegacyMastery() ? '<p class="skills-note">' + esc(t().skillsNote) + "</p>" : "") +
+    '<div class="tabs skills" role="tablist">' +
+      ["all"].concat(SKILLS).map(function (k) {
+        return '<button type="button" data-pskill="' + k + '" class="' +
+          (progressSkill === k ? "on" : "") + '" aria-pressed="' + (progressSkill === k) + '">' +
+          esc(k === "all" ? t().skillAll : t().skills[k]) + "</button>";
+      }).join("") + "</div>" +
+    '<section class="info-card">' +
+      listHTML(t().masteredList, mastered, "mastered", t().noneYet, true) +
+      listHTML(t().practiceList, practice, "practice", t().emptyList, false) +
+      listHTML(t().unknownList, unknown, "", t().emptyList, false) +
     "</section>";
   $("progress-back").addEventListener("click", function () { renderHome(); showScreen("home"); });
   $("screen-progress").querySelectorAll("[data-pcont]").forEach(function (b) {
-    b.addEventListener("click", function () { progressCont = b.getAttribute("data-pcont"); renderProgress(); });
+    b.addEventListener("click", function () {
+      progressCont = b.getAttribute("data-pcont"); renderProgress();
+    });
   });
-  bindExpand($("screen-progress"), { greenSet: green, paleAll: true });
+  $("screen-progress").querySelectorAll("[data-pskill]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var y = window.scrollY;
+      progressSkill = b.getAttribute("data-pskill");
+      renderProgress();
+      window.scrollTo(0, y);
+    });
+  });
+  bindExpand($("screen-progress"), { greenSet: green, yellowSet: yellow, paleAll: true });
 }
 
 /* Tap targets on an interactive map (country shapes + small-country dots). */
@@ -1396,7 +1675,7 @@ function startQuiz(cont, mode, len, forcedIsos) {
   if (forcedIsos && forcedIsos.length) {
     queue = forcedIsos.map(function (iso) { return BY_ISO[iso]; });
   } else {
-    queue = weightedQueue(pool, len === 0 ? pool.length : Math.min(len, pool.length));
+    queue = weightedQueue(pool, len === 0 ? pool.length : Math.min(len, pool.length), mode);
   }
   quiz = {
     cont: cont, mode: mode, len: len, queue: queue, idx: 0,
@@ -1473,7 +1752,8 @@ function renderQuestion(keep) {
   var keepOpts = keep && quiz.current ? quiz.current.opts : null;
   var keepAnswered = keep && quiz.current ? quiz.current.answeredIso : null;
   var keepShowContinent = keep && quiz.current ? quiz.current.showContinent : null;
-  quiz.current = { target: target, mode: mode };
+  var keepLevelNotes = keep && quiz.current ? quiz.current.levelNotes : null;
+  quiz.current = { target: target, mode: mode, levelNotes: keepLevelNotes };
   quiz.answered = false;
   $("back-btn").textContent = t().back;
   $("qcount").textContent = t().question(quiz.idx + 1, quiz.queue.length);
@@ -1554,7 +1834,18 @@ function answer(iso, replay) {
   var good = iso === target.iso;
   if (replay) { /* language switch re-render: keep score as it was */ }
   else {
-    recordResult(target.iso, good);
+    var skillsHere = QMODE_SKILLS[mode] || [];
+    var before = {};
+    skillsHere.forEach(function (sk) { before[sk] = skillLevel(target.iso, sk); });
+    recordResult(target.iso, good, mode);
+    quiz.current.levelNotes = [];
+    if (good) skillsHere.forEach(function (sk) {
+      var s = skillOf(target.iso, sk);
+      if (before[sk] < 3 && s.lvl >= 3) quiz.current.levelNotes.push({ kind: "mastered", skill: sk });
+      else if (awaitingConfirm(s) && s.first === todayStr()) {
+        quiz.current.levelNotes.push({ kind: "confirm", skill: sk });
+      }
+    });
     if (good) {
     quiz.correct++; quiz.streak++;
       quiz.score += 100 + Math.min(50, (quiz.streak - 1) * 10);
@@ -1589,6 +1880,11 @@ function answer(iso, replay) {
     '<div class="fb-grid"><div class="fb-info">' + flagHTML(target, "flag") +
     '<div class="fb-country">' + esc(target.name[lang]) + "</div>" +
     '<div class="fb-capital">' + esc(t().capitalIs) + " <b>" + esc(target.capital[lang]) + "</b></div>" +
+    (quiz.current.levelNotes || []).map(function (n) {
+      return n.kind === "mastered"
+        ? '<div><span class="mastered-badge">' + esc(t().skillMasteredNote(t().skills[n.skill])) + "</span></div>"
+        : '<span class="confirm-note">' + esc(t().confirmLater(t().skills[n.skill])) + "</span>";
+    }).join("") +
     (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
     '</div><div class="fb-map">' + mapBoxHTML(quiz.cont, target.iso, { expand: true }) + "</div></div>" +
     '<button type="button" class="next-btn" id="next-btn">' +
@@ -1629,7 +1925,7 @@ function renderEnd() {
   if (quiz.mistakes.length) {
     mistakesHTML = '<div class="mistakes"><h3>' + esc(t().mistakes) + "</h3>" +
       quiz.mistakes.map(function (m) {
-        return '<div class="mistake"><img src="\' + FLAG_DATA[m.iso] + \'" alt="' + esc(t().flagAlt(m.name[lang])) + '">' +
+        return '<div class="mistake"><img src="' + FLAG_DATA[m.iso] + '" alt="' + esc(t().flagAlt(m.name[lang])) + '">' +
           '<div><div class="mc">' + esc(m.name[lang]) + '</div><div class="mcap">' +
           esc(t().capitalIs) + " " + esc(m.capital[lang]) + "</div></div></div>";
       }).join("") + "</div>";
@@ -1688,7 +1984,7 @@ function openOverlay(cont, iso, opts) {
   opts = opts || {};
   $("overlay-sheet").innerHTML = mapBoxHTML(cont, iso || null, {
     expand: false, interactive: opts.interactive, smallDots: opts.smallDots,
-    labelNames: opts.labelNames, greenSet: opts.greenSet, paleAll: opts.paleAll,
+    labelNames: opts.labelNames, greenSet: opts.greenSet, yellowSet: opts.yellowSet, paleAll: opts.paleAll,
     noZoomTap: opts.noZoomTap
   });
   $("overlay").classList.add("show");
@@ -1792,6 +2088,16 @@ window.__geoquiz = {
   progress: function (cont) { openProgress(cont); },
   mastery: function () { return mastery; },
   isMastered: isMastered,
+  skillOf: skillOf,
+  skillMastered: skillMastered,
+  skillLevel: skillLevel,
+  awaitingConfirm: function (iso, skill) { return awaitingConfirm(skillOf(iso, skill)); },
+  setToday: function (d) { todayOverride = d; },
+  today: todayStr,
+  masteredSkillsCount: masteredSkillsCount,
+  hasLegacyMastery: hasLegacyMastery,
+  weightFor: weightFor,
+  record: recordResult,
   neighbors: neighborsOf,
   similarFlags: similarFlagsOf,
   optionsFor: function (iso, mode, cont) {
