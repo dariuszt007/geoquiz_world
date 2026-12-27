@@ -1497,7 +1497,7 @@ function mapBoxHTML(cont, highlightIso, opts) {
     (opts.expand ? ' data-expandable="1"' : "") + ">" + inner + "</div>";
 }
 function flagHTML(c, cls) {
-  return '<img class="' + cls + '" src="\' + FLAG_DATA[c.iso] + \'" alt="' + esc(t().flagAlt(c.name[lang])) +
+  return '<img class="' + cls + '" src="' + FLAG_DATA[c.iso] + '" alt="' + esc(t().flagAlt(c.name[lang])) +
          '" onerror="this.outerHTML=\'<div class=&quot;flag-fallback&quot;>' + c.iso.toUpperCase() + '</div>\'">';
 }
 
@@ -1643,7 +1643,7 @@ function renderLearn() {
       '<div class="flash-grid">' + learn.order.map(function (iso, i) {
         var cc = BY_ISO[iso];
         return '<button type="button" class="flash-card' + (i === learn.cardIdx ? " on" : "") + '" data-card="' + i + '">' +
-          '<img loading="lazy" src="\' + FLAG_DATA[iso] + \'" alt="' + esc(t().flagAlt(cc.name[lang])) + '">' +
+          '<img loading="lazy" src="' + FLAG_DATA[iso] + '" alt="' + esc(t().flagAlt(cc.name[lang])) + '">' +
           '<span class="fc-name">' + esc(cc.name[lang]) + (isMastered(iso) ? ' <span class="fc-star">★</span>' : "") + "</span>" +
           '<span class="fc-cap">' + esc(cc.capital[lang]) + "</span></button>";
       }).join("") + "</div>";
@@ -1724,7 +1724,7 @@ function renderProgress() {
 
   var row = function (c, cls) {
     return '<div class="country-row ' + cls + '">' +
-      '<img loading="lazy" src="\' + FLAG_DATA[c.iso] + \'" alt="">' +
+      '<img loading="lazy" src="' + FLAG_DATA[c.iso] + '" alt="">' +
       '<div class="cr-main"><div class="cr-name">' + esc(c.name[lang]) + "</div>" +
       skillPillsHTML(c.iso) + "</div></div>";
   };
@@ -2063,7 +2063,7 @@ function renderEnd() {
   if (quiz.mistakes.length) {
     mistakesHTML = '<div class="mistakes"><h3>' + esc(t().mistakes) + "</h3>" +
       quiz.mistakes.map(function (m) {
-        return '<div class="mistake"><img src="\' + FLAG_DATA[m.iso] + \'" alt="' + esc(t().flagAlt(m.name[lang])) + '">' +
+        return '<div class="mistake"><img src="' + FLAG_DATA[m.iso] + '" alt="' + esc(t().flagAlt(m.name[lang])) + '">' +
           '<div><div class="mc">' + esc(m.name[lang]) + '</div><div class="mcap">' +
           esc(t().capitalIs) + " " + esc(m.capital[lang]) + "</div></div></div>";
       }).join("") + "</div>";
@@ -2286,7 +2286,7 @@ function setAccountMsg(m) {
   }, 9000);
 }
 function avatarImgHTML() {
-  return '<img class="avatar" src="\' + AVATAR_DATA[avatarId] + \'" alt="">';
+  return '<img class="avatar" src="' + AVATAR_DATA[avatarId] + '" alt="">';
 }
 function renderAccount() {
   var bar = $("account-bar");
@@ -2331,7 +2331,7 @@ function renderAccountModal() {
   var grid = AVATARS.map(function (id) {
     return '<button type="button" class="avatar-opt' + (id === avatarId ? " on" : "") +
       '" data-avatar="' + id + '" aria-pressed="' + (id === avatarId) + '">' +
-      '<img src="\' + AVATAR_DATA[id] + \'" alt="">' +
+      '<img src="' + AVATAR_DATA[id] + '" alt="">' +
       '<span class="av-name">' + esc(AVATAR_NAMES[id][lang]) + "</span></button>";
   }).join("");
   var html = '<div class="modal-head"><h2>' + esc(t().avatarTitle) + "</h2>" +
