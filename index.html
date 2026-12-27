@@ -2295,7 +2295,6 @@ function countryInfoHTML(c, withMap) {
   return '<div class="fb-grid"><div class="fb-info">' + flagHTML(c, "flag") +
     '<div class="fb-country">' + esc(c.name[lang]) + "</div>" +
     '<div class="fb-capital">' + esc(t().capitalIs) + " <b>" + esc(c.capital[lang]) + "</b></div>" +
-    skillPillsHTML(c.iso) +
     (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
     "</div>" +
     (withMap ? '<div class="fb-map">' + mapBoxHTML(learn.cont, c.iso, { expand: true }) + "</div>" : "") +
@@ -2602,8 +2601,6 @@ function renderSearchCard() {
   var c = BY_ISO[homeSearch.cardIso];
   var cont = preferredCont(c, sel.cont);
   var note = c.note && NOTES[c.note] ? NOTES[c.note][lang] : null;
-  var seen = masteryOf(c.iso).seen > 0 ||
-    SKILLS.some(function (sk) { return skillOf(c.iso, sk).seen > 0; });
   holder.innerHTML = '<section class="info-card search-card" aria-live="polite">' +
     '<button type="button" class="search-card-close" id="search-card-close" aria-label="' +
     esc(t().close) + '">✕</button>' +
@@ -2611,7 +2608,6 @@ function renderSearchCard() {
     '<div class="fb-country">' + esc(c.name[lang]) + "</div>" +
     '<div class="fb-capital">' + esc(t().capitalIs) + " <b>" + esc(c.capital[lang]) + "</b></div>" +
     '<div class="search-cont">' + esc(contNames(c)) + "</div>" +
-    (seen ? skillPillsHTML(c.iso) : "") +
     (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
     '</div><div class="fb-map">' + insetHTML(c.iso, cont, { mini: true, noClose: true }) +
     "</div></div>" +
