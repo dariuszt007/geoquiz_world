@@ -10,4 +10,5 @@ An interactive geography quiz for children: all 195 countries, continents, count
 - Małe państwa: czerwona pulsująca kropka i powiększenie okolicy po dotknięciu.
 - Tryb Nauka, powtórki błędów, pytania „w drugą stronę”.
 - Mapa postępów osobno dla położenia na mapie, flag i stolic: poziomy „poznaje / prawie umie / opanowane”, przy czym „opanowane” wymaga 3 dobrych odpowiedzi, w tym jednej innego dnia.
-- Jeden plik `index.html` (flagi wbudowane), działa też offline po wczytaniu. Postępy zapisują się na urządzeniu.
+- Konto Google (Firebase): zalogowani mają postępy, statystyki i wybrany avatar zapisane na koncie — te same na każdym urządzeniu; reset wyników tylko dla zalogowanych. Niezalogowani grają z zapisem lokalnym w przeglądarce.
+- Jeden plik `index.html` (flagi i avatary wbudowane).
