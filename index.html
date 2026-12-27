@@ -99,7 +99,11 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .mapbox svg.map{display:block;width:100%;height:auto}
 .expand-btn{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;z-index:7;box-shadow:0 3px 10px rgba(20,51,92,.25)}
 .mapbox[data-expandable]{cursor:zoom-in}
-.hl-shape,.dot-hit{cursor:pointer}
+.hl-shape{cursor:pointer}
+/* small-country dots: tiny visible dot (contrast, not size, makes it easy
+   to spot), generous invisible tap target around it */
+.hl-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#e60028;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(20,51,92,.55);transform:translate(-50%,-50%);z-index:4;pointer-events:none}
+.inset-map{position:relative}
 .hl-tap{position:absolute;width:64px;height:64px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .map-hint{position:absolute;right:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(255,255,255,.94);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:800;line-height:1.2;color:var(--ink);box-shadow:0 3px 10px rgba(20,51,92,.22);z-index:4;pointer-events:none}
 .mapbox.inset-open .map-hint{display:none}
@@ -164,16 +168,10 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .end-btn.green{color:#fff;background:linear-gradient(135deg,#37c978,#1d9e57)}
 .end-btn.plain{background:#eef5fd;color:var(--ink);border:2px solid var(--line)}
 
-/* highlighted country: white glow gently pulsing around the red fill */
-.hl-glow{animation:hlpulse 1.6s ease-in-out infinite alternate}
-@keyframes hlpulse{from{stroke-opacity:.95}to{stroke-opacity:.35}}
-/* map dot pulse */
-.dot-ring{transform-box:fill-box;transform-origin:center;animation:dotpulse 1.7s ease-out infinite}
-.dot-ring.r2{animation-delay:.85s}
-@keyframes dotpulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+/* highlighted country: steady white glow around the red fill (no pulsing —
+   the user found the pulsing dot rings distracting and oversized) */
+.hl-glow{stroke-opacity:.85}
 @media(prefers-reduced-motion:reduce){
-  .hl-glow{animation:none;stroke-opacity:.85}
-  .dot-ring{animation:none;opacity:.55}
   .inset{animation:none}
   .progress>div{transition:none}
 }
@@ -206,8 +204,8 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .mastered-badge{display:inline-block;background:#e2f7e9;border:2px solid var(--green);color:#14703d;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px;margin-top:10px}
 .country-path{cursor:pointer}
 .country-path:focus{outline:none;stroke:#14335c;stroke-width:3.2}
-.small-dot{position:absolute;width:25px;height:25px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.small-dot::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#14335c;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(20,51,92,.45)}
+.small-dot{position:absolute;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.small-dot::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:50%;background:#14335c;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(20,51,92,.55)}
 .small-dot:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .deck-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0}
 .deck-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font-weight:800;font-size:15.5px;min-height:48px;white-space:nowrap}
@@ -1860,7 +1858,7 @@ var MANUAL_SMALL = {};
 ["va","mc","sm","li","ad","mt","lu","sg","bh","mv","bn","qa","kw","lb","il","ps","tl",
  "bb","ag","kn","dm","lc","vc","gd","tt","jm","bs","cv","km","mu","sc","st",
  "ki","mh","fm","nr","pw","tv","to","ws","vu","sb","fj"].forEach(function (i) { MANUAL_SMALL[i] = 1; });
-/* A country gets a pulsing dot only when it is truly tiny on the map being
+/* A country gets a dot only when it is truly tiny on the map being
    shown: the area threshold is per map, because the same country is far
    smaller on the world map than on its continent map. A single threshold
    of 200 marked 118 of 195 countries on the world map and even South
@@ -1886,7 +1884,7 @@ function dotPoint(iso, cont) {
    as the small-country dot) with a slim navy outline and a white glow, so
    the shape still fits inside its real borders. No ordinary country colour
    is orange, peach or red, so nothing else on the map can be mistaken for
-   the highlighted country. Tapping the red country (or its pulsing dot)
+   the highlighted country. Tapping the red country (or its dot)
    opens a zoom inset of that area; tapping the rest of the map opens the
    fullscreen map. The inset is never shown on its own. */
 var HL_FILL = "#e60028", HL_STROKE = "#14335c";
@@ -1949,21 +1947,17 @@ function mapSVG(cont, highlightIso, opts) {
     s += '<path' + attrs + ' d="' + p.d + '" fill="' + fill + '" fill-rule="evenodd" stroke="#ffffff" stroke-width="' + strokeW + '" stroke-linejoin="round"/>';
   });
   if (hl) s += highlightSVG(hl.d, opts.mini ? 20 : 9, opts.mini ? 12 : 5.5);
-  if (highlightIso && opts.dot && isSmall(highlightIso, cont)) {
-    var pt = dotPoint(highlightIso, cont);
-    s += dotSVG(pt[0], pt[1], opts.mini ? 2.2 : 1, "dot-hit");
-  }
   s += "</svg>";
   return s;
 }
-function dotSVG(x, y, k, cls) {
-  /* Compact ring: at full pulse it spans ~30 map units across (was ~56),
-     so it no longer covers neighbouring countries. */
-  return '<g' + (cls ? ' class="' + cls + '"' : "") + '>' +
-    '<circle class="dot-ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (11 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (2.6 * k) + '"/>' +
-    '<circle class="dot-ring r2" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (11 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (2.6 * k) + '"/>' +
-    '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (7.5 * k) + '" fill="#e60028" stroke="#ffffff" stroke-width="' + (2.4 * k) + '"/>' +
-    "</g>";
+/* The red dot marking a highlighted small country is a fixed-size HTML
+   overlay (12px, white ring, soft shadow), not an SVG circle: in map units
+   it grew with the map and covered the country and its neighbours, and the
+   old pulsing rings around it looked odd. It never pulses. The generous
+   invisible .hl-tap button under it handles tapping. */
+function hlDotHTML(pt, height) {
+  return '<span class="hl-dot" aria-hidden="true" style="left:' +
+         (pt[0] / 10).toFixed(2) + "%;top:" + (pt[1] / height * 100).toFixed(2) + '%"></span>';
 }
 function graticule(cont, view) {
   var v = VIEWS[cont], s = "", lon, lat, pts, i;
@@ -2001,7 +1995,7 @@ function buildArea(iso, cont) {
 function insetHTML(iso, cont) {
   var area = buildArea(iso, cont), built = area.built, center = area.center;
   var id = "ocean" + (++svgSeq);
-  var s = '<div class="inset"><svg viewBox="0 0 1000 ' + built.height.toFixed(0) + '" aria-hidden="true">';
+  var s = '<div class="inset"><div class="inset-map"><svg viewBox="0 0 1000 ' + built.height.toFixed(0) + '" aria-hidden="true">';
   s += '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
        '<stop offset="0" stop-color="#bae2f8"/><stop offset="1" stop-color="#78beeb"/></linearGradient></defs>';
   s += '<rect x="0" y="0" width="1000" height="' + built.height.toFixed(0) + '" fill="url(#' + id + ')"/>';
@@ -2012,11 +2006,11 @@ function insetHTML(iso, cont) {
     s += '<path d="' + p.d + '" fill="' + fill + '" fill-rule="evenodd" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>';
   });
   if (hl) s += highlightSVG(hl.d, 12, 7.5);
+  s += "</svg>";
   if (isSmall(iso, cont)) {
-    var pt = built.fit.px(center[0], center[1]);
-    s += dotSVG(pt[0], pt[1], 1.25);
+    s += hlDotHTML(built.fit.px(center[0], center[1]), built.height);
   }
-  s += '</svg><div class="ilab"><span>🔍 ' + esc(t().zoom) + '</span>' +
+  s += '</div><div class="ilab"><span>🔍 ' + esc(t().zoom) + '</span>' +
        '<button type="button" class="inset-close" aria-label="' + esc(t().zoomClose) + '">✕</button></div></div>';
   return s;
 }
@@ -2062,7 +2056,7 @@ function areaMapHTML(cont, iso, opts) {
 function mapBoxHTML(cont, highlightIso, opts) {
   opts = opts || {};
   var inner = mapSVG(cont, highlightIso, {
-    dot: true, interactive: opts.interactive, labelNames: opts.labelNames,
+    interactive: opts.interactive, labelNames: opts.labelNames,
     greenSet: opts.greenSet, yellowSet: opts.yellowSet, paleAll: opts.paleAll
   });
   if (opts.smallDots) {
@@ -2076,8 +2070,11 @@ function mapBoxHTML(cont, highlightIso, opts) {
                (pt[0] / 10).toFixed(2) + "%;top:" + (pt[1] / v0.height * 100).toFixed(2) + '%"></button>';
     });
   }
+  if (highlightIso && isSmall(highlightIso, cont)) {
+    inner += hlDotHTML(dotPoint(highlightIso, cont), getView(cont, false).height);
+  }
   if (highlightIso && !opts.noZoomTap) {
-    /* Generous invisible tap target over the red country / pulsing dot
+    /* Generous invisible tap target over the red country / dot
        (the country shape itself is tappable too); opens the zoom inset.
        The hint pill disappears for good once the inset has been opened. */
     var pt = highlightPoint(highlightIso, cont), view = getView(cont, false);
@@ -2391,12 +2388,27 @@ function renderProgress() {
   bindExpand($("screen-progress"), { greenSet: green, yellowSet: yellow, paleAll: true });
 }
 
-/* Tap targets on an interactive map (country shapes + small-country dots). */
+/* Tap targets on an interactive map (country shapes + small-country dots).
+   The dots' invisible 36px tap targets overlap where small countries sit
+   close together (e.g. the Middle East), so a tap on a dot picks the dot
+   whose centre is nearest the tap, not whichever button happens to be
+   painted on top. */
 function bindPickMap(root, handler) {
   root.querySelectorAll(".country-path, .small-dot").forEach(function (el) {
     el.addEventListener("click", function (e) {
       e.stopPropagation();
-      handler(el.getAttribute("data-iso"));
+      var iso = el.getAttribute("data-iso");
+      if (el.classList.contains("small-dot") && e.detail > 0) {
+        var box = el.closest(".mapbox"), best = Infinity;
+        (box || root).querySelectorAll(".small-dot").forEach(function (d) {
+          var r = d.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          var dist = dx * dx + dy * dy;
+          if (dist < best) { best = dist; iso = d.getAttribute("data-iso"); }
+        });
+      }
+      handler(iso);
     });
     el.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(el.getAttribute("data-iso")); }
@@ -2756,7 +2768,7 @@ function bindExpand(root, overlayOpts) {
         return;
       }
       if (e.target.closest(".inset")) return;
-      if (iso && e.target.closest(".hl-tap, .hl-shape, .dot-hit")) { toggleInset(box); return; }
+      if (iso && e.target.closest(".hl-tap, .hl-shape")) { toggleInset(box); return; }
       if (!box.hasAttribute("data-expandable") || !cont) return;
       /* On an interactive map (learn / point-to-it) tapping a country picks
          it, so only the expand button opens the fullscreen map. Elsewhere
