@@ -112,6 +112,7 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .inset svg{display:block;width:100%;height:auto}
 .inset .ilab{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:4px 6px 4px 14px;line-height:1.2}
 .inset-close{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.inset-close:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .flagbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 6px}
 .flagbox img.flag{width:min(420px,88%);border-radius:14px;border:3px solid var(--line);box-shadow:0 8px 22px rgba(20,51,92,.22);background:#fff}
 .flagbox .bigcountry{font-size:clamp(28px,7vw,40px);font-weight:800;text-align:center;line-height:1.1}
@@ -475,7 +476,7 @@ var I18N = {
     learnTitle: function (c) { return "Nauka: " + c; },
     tabMap: "Mapa", tabCards: "Fiszki",
     tapCountry: "Dotknij państwo na mapie, a zobaczysz jego nazwę, flagę i stolicę.",
-    tapSmall: "Małe państwa mają granatową kropkę — dotknij ją.",
+    tapSmall: "Małe państwa mają granatową kropkę — dotknij ją, a zobaczysz powiększenie.",
     prevCard: "← Poprzednia", nextCard: "Następna →", shuffleCards: "Pomieszaj",
     cardOf: function (i, n) { return "Fiszka " + i + " / " + n; },
     mastered: "Opanowane ✓",
@@ -589,7 +590,7 @@ var I18N = {
     learnTitle: function (c) { return "Learn: " + c; },
     tabMap: "Map", tabCards: "Flashcards",
     tapCountry: "Tap a country on the map to see its name, flag and capital.",
-    tapSmall: "Small countries have a navy dot — tap it.",
+    tapSmall: "Small countries have a navy dot — tap it to see a zoom.",
     prevCard: "← Previous", nextCard: "Next →", shuffleCards: "Shuffle",
     cardOf: function (i, n) { return "Card " + i + " / " + n; },
     mastered: "Mastered ✓",
@@ -703,7 +704,7 @@ var I18N = {
     learnTitle: function (c) { return "学習：" + c; },
     tabMap: "地図", tabCards: "カード",
     tapCountry: "地図の国をタップすると、名前・国旗・首都が見えるよ。",
-    tapSmall: "小さい国には紺色の点があるよ。タップしてね。",
+    tapSmall: "小さい国には紺色の点があるよ。タップすると拡大図が見えるよ。",
     prevCard: "← 前へ", nextCard: "次へ →", shuffleCards: "シャッフル",
     cardOf: function (i, n) { return "カード " + i + " / " + n; },
     mastered: "覚えた ✓",
@@ -2066,7 +2067,9 @@ function mapBoxHTML(cont, highlightIso, opts) {
       var pt = dotPoint(c.iso, cont);
       if (pt[0] < 0 || pt[0] > 1000 || pt[1] < 0 || pt[1] > v0.height) return;
       inner += '<button type="button" class="small-dot" data-iso="' + c.iso + '" aria-label="' +
-               esc(opts.labelNames ? c.name[lang] : t().conts[cont]) + '" style="left:' +
+               esc(opts.labelNames ? c.name[lang] : t().conts[cont]) + '"' +
+               (c.iso === highlightIso ? ' aria-expanded="' + (!!opts.insetOpen) + '"' : "") +
+               ' style="left:' +
                (pt[0] / 10).toFixed(2) + "%;top:" + (pt[1] / v0.height * 100).toFixed(2) + '%"></button>';
     });
   }
@@ -2085,7 +2088,11 @@ function mapBoxHTML(cont, highlightIso, opts) {
   if (opts.expand) {
     inner += '<button type="button" class="expand-btn" aria-label="Fullscreen map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14335c" stroke-width="2.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>';
   }
-  return '<div class="mapbox" data-cont="' + cont + '"' +
+  /* opts.insetOpen renders the zoom inset already open (learn mode keeps
+     it in state, so it survives the re-render that picking a dot causes). */
+  if (highlightIso && opts.insetOpen) inner += insetHTML(highlightIso, cont);
+  return '<div class="mapbox' + (highlightIso && opts.insetOpen ? " inset-open" : "") +
+    '" data-cont="' + cont + '"' +
     (highlightIso ? ' data-zoom-cont="' + cont + '" data-zoom-iso="' + highlightIso + '"' : "") +
     (opts.interactive ? ' data-interactive="1"' : "") +
     (opts.expand ? ' data-expandable="1"' : "") + ">" + inner + "</div>";
@@ -2207,13 +2214,31 @@ function countryInfoHTML(c, withMap) {
     "</div>";
 }
 function openLearn(cont) {
-  learn = { cont: cont, tab: "map", selected: null, cardIdx: 0,
+  learn = { cont: cont, tab: "map", selected: null, zoom: false, mapDirty: false, cardIdx: 0,
             order: sortedPool(cont).map(function (c) { return c.iso; }) };
   renderLearn();
   showScreen("learn");
 }
+/* Picking a country in learn mode. Tapping a small country's navy dot
+   also opens the same zoom inset as in the quiz (tapping the same dot
+   again closes it, like tapping the red country in the quiz); tapping a
+   country shape just selects it, with no inset. Returns whether the
+   inset should be open, which the fullscreen map uses to stay open and
+   show the inset in place instead of closing on a dot pick. */
+function learnPick(iso, viaDot, fromOverlay) {
+  learn.zoom = viaDot ? !(learn.selected === iso && learn.zoom) : false;
+  learn.selected = iso;
+  renderLearn();
+  if (viaDot && !fromOverlay) {
+    var el = $("screen-learn").querySelector(".inset-close") ||
+             $("screen-learn").querySelector('.small-dot[data-iso="' + iso + '"]');
+    if (el) el.focus({ preventScroll: true });
+  }
+  return learn.zoom;
+}
 function renderLearn() {
   if (!learn) return;
+  learn.mapDirty = false;
   var root = $("screen-learn");
   var head = '<div class="screen-head"><button type="button" class="back-btn" id="learn-back">' + esc(t().back) + "</button>" +
     "<h2>" + esc(t().learnTitle(t().conts[learn.cont])) + "</h2></div>" +
@@ -2224,7 +2249,8 @@ function renderLearn() {
   if (learn.tab === "map") {
     body = '<p class="learn-hint">' + esc(t().tapCountry) + " " + esc(t().tapSmall) + "</p>" +
       '<div class="visual">' + mapBoxHTML(learn.cont, learn.selected,
-        { expand: true, interactive: true, smallDots: true, labelNames: true, noZoomTap: true }) + "</div>" +
+        { expand: true, interactive: true, smallDots: true, labelNames: true, noZoomTap: true,
+          insetOpen: !!learn.zoom }) + "</div>" +
       (learn.selected
         ? '<section class="info-card" aria-live="polite">' + countryInfoHTML(BY_ISO[learn.selected], false) + "</section>"
         : "");
@@ -2249,9 +2275,13 @@ function renderLearn() {
     b.addEventListener("click", function () { learn.tab = b.getAttribute("data-tab"); renderLearn(); });
   });
   if (learn.tab === "map") {
-    bindPickMap(root, function (iso) { learn.selected = iso; renderLearn(); });
-    bindExpand(root, { interactive: true, smallDots: true, labelNames: true, noZoomTap: true,
-                       onPick: function (iso) { learn.selected = iso; renderLearn(); } });
+    bindPickMap(root, learnPick);
+    /* A function, so the fullscreen map inherits the inset state as it is
+       when the expand button is tapped, not as it was at render time. */
+    bindExpand(root, function () {
+      return { interactive: true, smallDots: true, labelNames: true, noZoomTap: true,
+               dotZoom: true, insetOpen: !!learn.zoom, onPick: learnPick };
+    });
   } else {
     bindExpand(root);
     var step = function (d) {
@@ -2392,7 +2422,8 @@ function renderProgress() {
    The dots' invisible 36px tap targets overlap where small countries sit
    close together (e.g. the Middle East), so a tap on a dot picks the dot
    whose centre is nearest the tap, not whichever button happens to be
-   painted on top. */
+   painted on top. The handler gets (iso, viaDot): learn mode opens the
+   zoom inset only for dot picks, point-to-it ignores the flag. */
 function bindPickMap(root, handler) {
   root.querySelectorAll(".country-path, .small-dot").forEach(function (el) {
     el.addEventListener("click", function (e) {
@@ -2408,10 +2439,13 @@ function bindPickMap(root, handler) {
           if (dist < best) { best = dist; iso = d.getAttribute("data-iso"); }
         });
       }
-      handler(iso);
+      handler(iso, el.classList.contains("small-dot"));
     });
     el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handler(el.getAttribute("data-iso")); }
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handler(el.getAttribute("data-iso"), el.classList.contains("small-dot"));
+      }
     });
   });
 }
@@ -2722,12 +2756,32 @@ function renderEnd() {
 }
 
 /* ---------- map taps: zoom inset + fullscreen ---------- */
-function closeInset(box) {
+function setInsetAria(box, open) {
+  var tap = box.querySelector(".hl-tap");
+  if (tap) tap.setAttribute("aria-expanded", open ? "true" : "false");
+  var iso = box.getAttribute("data-zoom-iso");
+  var dot = iso && box.querySelector('.small-dot[data-iso="' + iso + '"]');
+  if (dot) dot.setAttribute("aria-expanded", open ? "true" : "false");
+}
+/* Learn mode keeps the inset in state (learn.zoom) so it can be rendered
+   open after a re-render; opening/closing it directly on the learn map
+   (red shape tap, ✕, Escape) must keep that state in step. Only the
+   interactive learn maps qualify — quiz/flashcard maps are not
+   interactive, so their insets never touch learn state. A change made
+   on the fullscreen map leaves the learn map behind it stale, hence
+   mapDirty: closeOverlay re-renders it on the way back. */
+function syncLearnZoom(box, open) {
+  if (!learn || !box.hasAttribute("data-interactive")) return;
+  if (box.getAttribute("data-zoom-iso") !== learn.selected) return;
+  learn.zoom = open;
+  if (box.closest("#overlay-sheet")) learn.mapDirty = true;
+}
+function closeInset(box, keepLearnZoom) {
   var inset = box.querySelector(".inset");
   if (inset) inset.remove();
   box.classList.remove("inset-open");
-  var tap = box.querySelector(".hl-tap");
-  if (tap) tap.setAttribute("aria-expanded", "false");
+  setInsetAria(box, false);
+  if (!keepLearnZoom) syncLearnZoom(box, false);
 }
 function toggleInset(box) {
   if (box.querySelector(".inset")) { closeInset(box); return; }
@@ -2735,8 +2789,8 @@ function toggleInset(box) {
   holder.innerHTML = insetHTML(box.getAttribute("data-zoom-iso"), box.getAttribute("data-zoom-cont"));
   box.appendChild(holder.firstChild);
   box.classList.add("inset-open");
-  var tap = box.querySelector(".hl-tap");
-  if (tap) tap.setAttribute("aria-expanded", "true");
+  setInsetAria(box, true);
+  syncLearnZoom(box, true);
   if (!zoomHintSeen) {
     zoomHintSeen = true;
     document.querySelectorAll(".map-hint").forEach(function (h) { h.remove(); });
@@ -2747,14 +2801,40 @@ function openOverlay(cont, iso, opts) {
   $("overlay-sheet").innerHTML = mapBoxHTML(cont, iso || null, {
     expand: false, interactive: opts.interactive, smallDots: opts.smallDots,
     labelNames: opts.labelNames, greenSet: opts.greenSet, yellowSet: opts.yellowSet, paleAll: opts.paleAll,
-    noZoomTap: opts.noZoomTap
+    noZoomTap: opts.noZoomTap, insetOpen: opts.insetOpen
   });
   $("overlay").classList.add("show");
   bindExpand($("overlay-sheet"), opts);
-  if (opts.onPick) bindPickMap($("overlay-sheet"), function (picked) {
+  if (opts.onPick) bindPickMap($("overlay-sheet"), function (picked, viaDot) {
+    /* Learn mode (dotZoom): a dot pick stays in fullscreen and shows the
+       zoom inset there, so several small countries can be explored in a
+       row; onPick returns whether the inset should be open. Any other
+       pick — a country shape here, every pick in point-to-it — closes
+       the fullscreen map as before. */
+    if (viaDot && opts.dotZoom) {
+      var insetOpen = opts.onPick(picked, true, true);
+      openOverlay(cont, picked, Object.assign({}, opts, { insetOpen: !!insetOpen }));
+      var el = $("overlay-sheet").querySelector(".inset-close") ||
+               $("overlay-sheet").querySelector('.small-dot[data-iso="' + picked + '"]');
+      if (el) el.focus({ preventScroll: true });
+      return;
+    }
     $("overlay").classList.remove("show");
-    opts.onPick(picked);
+    opts.onPick(picked, viaDot);
   });
+}
+function closeOverlay() {
+  var wasShown = $("overlay").classList.contains("show");
+  $("overlay").classList.remove("show");
+  if (!wasShown) return;
+  /* Returning to the learn map: if the inset was opened/closed (or
+     carried over) while fullscreen, re-render so the map and the info
+     card match the current selection and inset state. */
+  if (learn && learn.tab === "map" && !$("screen-learn").classList.contains("hidden")) {
+    if (learn.mapDirty) renderLearn();
+    var exp = $("screen-learn").querySelector(".expand-btn");
+    if (exp) exp.focus({ preventScroll: true });
+  }
 }
 function bindExpand(root, overlayOpts) {
   root.querySelectorAll(".mapbox").forEach(function (box) {
@@ -2763,7 +2843,8 @@ function bindExpand(root, overlayOpts) {
       var iso = box.getAttribute("data-zoom-iso");
       if (e.target.closest(".inset-close")) {
         closeInset(box);
-        var tap = box.querySelector(".hl-tap");
+        var tap = box.querySelector(".hl-tap") ||
+                  (iso && box.querySelector('.small-dot[data-iso="' + iso + '"]'));
         if (tap) tap.focus({ preventScroll: true });
         return;
       }
@@ -2774,19 +2855,30 @@ function bindExpand(root, overlayOpts) {
          it, so only the expand button opens the fullscreen map. Elsewhere
          tapping anywhere on the map opens it, as before. */
       if (box.hasAttribute("data-interactive") && !e.target.closest(".expand-btn")) return;
-      closeInset(box);
-      openOverlay(cont, iso, overlayOpts);
+      /* overlayOpts may be a function (learn mode) evaluated now, so the
+         fullscreen map starts from the current inset state. The inset is
+         removed from this map but its learn state is kept: it reopens in
+         fullscreen and again here on return (mapDirty). */
+      var opts = typeof overlayOpts === "function" ? overlayOpts() : overlayOpts;
+      if (opts && opts.dotZoom && learn && learn.zoom) learn.mapDirty = true;
+      closeInset(box, true);
+      openOverlay(cont, iso, opts);
     });
   });
 }
-$("overlay-close").addEventListener("click", function () { $("overlay").classList.remove("show"); });
-$("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) $("overlay").classList.remove("show"); });
+$("overlay-close").addEventListener("click", closeOverlay);
+$("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) closeOverlay(); });
 document.addEventListener("keydown", function (e) {
   if (e.key !== "Escape") return;
   var scope = $("overlay").classList.contains("show") ? $("overlay-sheet") : document;
   var openBox = scope.querySelector(".mapbox.inset-open");
-  if (openBox) closeInset(openBox);
-  else $("overlay").classList.remove("show");
+  if (openBox) {
+    closeInset(openBox);
+    var iso = openBox.getAttribute("data-zoom-iso");
+    var tap = openBox.querySelector(".hl-tap") ||
+              (iso && openBox.querySelector('.small-dot[data-iso="' + iso + '"]'));
+    if (tap) tap.focus({ preventScroll: true });
+  } else closeOverlay();
 });
 
 /* ---------- confetti ---------- */
