@@ -170,7 +170,7 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 /* map dot pulse */
 .dot-ring{transform-box:fill-box;transform-origin:center;animation:dotpulse 1.7s ease-out infinite}
 .dot-ring.r2{animation-delay:.85s}
-@keyframes dotpulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+@keyframes dotpulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 @media(prefers-reduced-motion:reduce){
   .hl-glow{animation:none;stroke-opacity:.85}
   .dot-ring{animation:none;opacity:.55}
@@ -1859,11 +1859,18 @@ function isMember(iso, cont) {
 var MANUAL_SMALL = {};
 ["va","mc","sm","li","ad","mt","lu","sg","bh","mv","bn","qa","kw","lb","il","ps","tl",
  "bb","ag","kn","dm","lc","vc","gd","tt","jm","bs","cv","km","mu","sc","st",
- "ki","mh","fm","nr","pw","tv","to","ws","vu","sb","fj","pa"].forEach(function (i) { MANUAL_SMALL[i] = 1; });
+ "ki","mh","fm","nr","pw","tv","to","ws","vu","sb","fj"].forEach(function (i) { MANUAL_SMALL[i] = 1; });
+/* A country gets a pulsing dot only when it is truly tiny on the map being
+   shown: the area threshold is per map, because the same country is far
+   smaller on the world map than on its continent map. A single threshold
+   of 200 marked 118 of 195 countries on the world map and even South
+   Korea on the Asia map (area 195), whose ring then covered North Korea.
+   Continent maps: area < 70; world map: area < 20. Panama is not on the
+   manual list — on the map it is larger than Costa Rica, which has no dot. */
 function isSmall(iso, cont) {
   if (MANUAL_SMALL[iso]) return true;
   var st = getView(cont, false).stats[iso];
-  return !st || st.area < 200;
+  return !st || st.area < (cont === "WORLD" ? 20 : 70);
 }
 function dotPoint(iso, cont) {
   var view = getView(cont, false), c = BY_ISO[iso];
@@ -1950,10 +1957,12 @@ function mapSVG(cont, highlightIso, opts) {
   return s;
 }
 function dotSVG(x, y, k, cls) {
+  /* Compact ring: at full pulse it spans ~30 map units across (was ~56),
+     so it no longer covers neighbouring countries. */
   return '<g' + (cls ? ' class="' + cls + '"' : "") + '>' +
-    '<circle class="dot-ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (17 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (3.4 * k) + '"/>' +
-    '<circle class="dot-ring r2" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (17 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (3.4 * k) + '"/>' +
-    '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (8.5 * k) + '" fill="#e60028" stroke="#ffffff" stroke-width="' + (2.6 * k) + '"/>' +
+    '<circle class="dot-ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (11 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (2.6 * k) + '"/>' +
+    '<circle class="dot-ring r2" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (11 * k) + '" fill="none" stroke="#e60028" stroke-width="' + (2.6 * k) + '"/>' +
+    '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (7.5 * k) + '" fill="#e60028" stroke="#ffffff" stroke-width="' + (2.4 * k) + '"/>' +
     "</g>";
 }
 function graticule(cont, view) {
