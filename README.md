@@ -1,0 +1,12 @@
+# GeoQuiz World
+
+Interaktywny quiz geograficzny dla dzieci: wszystkie 195 państw świata, kontynenty, nazwy państw na mapie, flagi, stolice i tryb mieszany. Języki: polski, angielski, japoński.
+
+An interactive geography quiz for children: all 195 countries, continents, country names on the map, flags, capitals and a mixed mode. Languages: Polish, English, Japanese.
+
+子供向けの地理クイズ：世界195か国、大陸、地図上の国名、国旗、首都、ミックスモード。言語：ポーランド語・英語・日本語。
+
+- Dokładne granice państw z danych Natural Earth 1:10 000 000.
+- Małe państwa: czerwona pulsująca kropka i powiększenie okolicy po dotknięciu.
+- Tryb Nauka, powtórki błędów, mapa postępów, pytania „w drugą stronę”.
+- Jeden plik `index.html` (flagi wbudowane), działa też offline po wczytaniu. Postępy zapisują się na urządzeniu.
