@@ -349,6 +349,32 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .goal-opt{flex:1;border:3px solid var(--line);background:#fff;border-radius:999px;padding:10px;font-size:17px;font-weight:800;min-height:48px}
 .goal-opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:reduce){.mot-bar>div{transition:none}}
+/* country search (home + learn): big pill field, live results with flag,
+   name, capital and continent; the home card reuses .info-card/.fb-grid */
+.search-box{margin:12px 0 6px}
+.search-field{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 7px 5px 18px;box-shadow:var(--shadow)}
+.search-field:focus-within{border-color:var(--ink)}
+.search-ic{font-size:22px;line-height:1;flex:0 0 auto}
+.search-field input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:19px;font-weight:700;color:var(--ink);min-height:48px;padding:0}
+.search-field input::placeholder{color:var(--ink2);opacity:.85}
+.search-field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search-clear{flex:0 0 auto;width:42px;height:42px;border:0;border-radius:50%;background:#eef5fd;color:var(--ink);font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+.search-clear[hidden]{display:none}
+.search-results{display:grid;gap:8px;margin-top:10px}
+.search-results:empty{margin-top:0}
+.search-hit{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:18px;padding:9px 14px;min-height:62px;box-shadow:0 4px 12px rgba(20,51,92,.08)}
+.search-hit:active{transform:scale(.99)}
+.search-hit img{width:54px;flex:0 0 auto;border-radius:8px;border:2px solid var(--line);background:#fff;display:block}
+.search-hit .sh-main{min-width:0}
+.search-hit .sh-name{display:block;font-weight:800;font-size:19px;line-height:1.15;color:var(--ink)}
+.search-hit .sh-sub{display:block;font-weight:700;font-size:15px;line-height:1.25;color:var(--ink2)}
+.search-none,.search-more{text-align:center;font-weight:800;color:var(--ink2);font-size:16px;margin:2px 0}
+.search-card{position:relative;margin-top:12px}
+.search-card .fb-info img.flag{width:230px;max-width:72vw}
+.search-cont{font-size:17px;font-weight:800;color:var(--ink2);margin-top:3px}
+.search-card-close{position:absolute;top:10px;right:10px;width:42px;height:42px;border:2px solid var(--line);border-radius:50%;background:#eef5fd;font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+.search-learn-btn{margin-top:14px}
+#screen-learn .search-box{margin:0 0 12px}
 .hidden{display:none!important}
 </style>
 </head>
@@ -364,6 +390,15 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
   <!-- HOME -->
   <main id="screen-home">
     <div class="account-bar" id="account-bar"></div>
+    <div class="search-box" id="home-search">
+      <div class="search-field">
+        <span class="search-ic" aria-hidden="true">🔎</span>
+        <input type="search" id="home-search-input" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="search-clear" id="home-search-clear" hidden>✕</button>
+      </div>
+      <div class="search-results" id="home-search-results"></div>
+      <div id="home-search-card"></div>
+    </div>
     <div id="motivation-panel"></div>
     <h1 id="home-title"></h1>
     <p class="sub" id="home-sub"></p>
@@ -551,7 +586,13 @@ var I18N = {
     goalSettingNote: "Cel dnia, odznaki i misje zapisują się na Twoim koncie — te same na każdym komputerze.",
     eventGoal: "Cel dnia osiągnięty! ⭐",
     eventBadge: function (name) { return "Nowa odznaka: " + name + "!"; },
-    eventMission: function (text) { return "Misja wykonana: " + text + " ✓"; }
+    eventMission: function (text) { return "Misja wykonana: " + text + " ✓"; },
+    searchLabel: "Szukaj kraju",
+    searchPlaceholder: "Szukaj kraju lub stolicy…",
+    searchClear: "Wyczyść wyszukiwanie",
+    searchNone: "Nie znaleziono takiego państwa. Spróbuj innej nazwy.",
+    searchMore: function (n) { return "…i jeszcze " + n + " — dopisz więcej liter"; },
+    showInLearn: "Pokaż w Nauce →"
   },
   en: {
     title: "Where shall we fly?",
@@ -667,7 +708,13 @@ var I18N = {
     goalSettingNote: "Your daily goal, badges and missions are saved to your account — the same on every computer.",
     eventGoal: "Daily goal reached! ⭐",
     eventBadge: function (name) { return "New badge: " + name + "!"; },
-    eventMission: function (text) { return "Mission complete: " + text + " ✓"; }
+    eventMission: function (text) { return "Mission complete: " + text + " ✓"; },
+    searchLabel: "Search for a country",
+    searchPlaceholder: "Search country or capital…",
+    searchClear: "Clear search",
+    searchNone: "No country found. Try another name.",
+    searchMore: function (n) { return "…and " + n + " more — type more letters"; },
+    showInLearn: "Show in Learn →"
   },
   ja: {
     title: "どこへ行こう？",
@@ -783,7 +830,13 @@ var I18N = {
     goalSettingNote: "今日の目標・バッジ・ミッションはアカウントに保存されます。どのコンピューターでも同じです。",
     eventGoal: "今日の目標を達成！⭐",
     eventBadge: function (name) { return "新しいバッジ：" + name + "！"; },
-    eventMission: function (text) { return "ミッション達成：" + text + " ✓"; }
+    eventMission: function (text) { return "ミッション達成：" + text + " ✓"; },
+    searchLabel: "国をさがす",
+    searchPlaceholder: "国名・首都名でさがす…",
+    searchClear: "検索をクリア",
+    searchNone: "見つかりませんでした。別の名前で試してね。",
+    searchMore: function (n) { return "…ほか" + n + "か国。もっと文字を入れてね"; },
+    showInLearn: "学習で見る →"
   }
 };
 
@@ -2036,8 +2089,9 @@ function insetHTML(iso, cont, opts) {
     ? "🔍 " + esc(BY_ISO[iso].name[lang]) + " — " + esc(t().capitalIs) + " " + esc(BY_ISO[iso].capital[lang])
     : "🔍 " + esc(t().zoom);
   s += '</div><div class="ilab"><span>' + label + '</span>' +
-       '<button type="button" class="inset-close' + (opts.mini ? " cr-mini-close" : "") +
-       '" aria-label="' + esc(t().zoomClose) + '">✕</button></div></div>';
+       (opts.noClose ? "" :
+         '<button type="button" class="inset-close' + (opts.mini ? " cr-mini-close" : "") +
+         '" aria-label="' + esc(t().zoomClose) + '">✕</button>') + '</div></div>';
   return s;
 }
 
@@ -2159,6 +2213,7 @@ function renderHome() {
   $("step2").textContent = t().step2;
   $("step3").textContent = t().step3;
   $("foot").textContent = t().foot;
+  refreshSearchLabels();
 
   var conts = $("conts");
   conts.innerHTML = CONT_ORDER.map(function (cont) {
@@ -2238,8 +2293,10 @@ function countryInfoHTML(c, withMap) {
     (withMap ? '<div class="fb-map">' + mapBoxHTML(learn.cont, c.iso, { expand: true }) + "</div>" : "") +
     "</div>";
 }
-function openLearn(cont) {
-  learn = { cont: cont, tab: "map", selected: null, zoom: false, mapDirty: false, cardIdx: 0,
+function openLearn(cont, iso) {
+  learn = { cont: cont, tab: "map", selected: iso || null,
+            zoom: !!(iso && isSmall(iso, cont)), mapDirty: false, cardIdx: 0,
+            searchQ: "", searchOpen: false,
             order: sortedPool(cont).map(function (c) { return c.iso; }) };
   renderLearn();
   showScreen("learn");
@@ -2272,7 +2329,8 @@ function renderLearn() {
     '<button type="button" data-tab="cards" class="' + (learn.tab === "cards" ? "on" : "") + '">' + esc(t().tabCards) + "</button></div>";
   var body = "";
   if (learn.tab === "map") {
-    body = '<p class="learn-hint">' + esc(t().tapCountry) + " " + esc(t().tapSmall) + "</p>" +
+    body = searchBoxHTML("learn", learn.searchQ) +
+      '<p class="learn-hint">' + esc(t().tapCountry) + " " + esc(t().tapSmall) + "</p>" +
       '<div class="visual">' + mapBoxHTML(learn.cont, learn.selected,
         { expand: true, interactive: true, smallDots: true, labelNames: true, noZoomTap: true,
           insetOpen: !!learn.zoom }) + "</div>" +
@@ -2300,6 +2358,7 @@ function renderLearn() {
     b.addEventListener("click", function () { learn.tab = b.getAttribute("data-tab"); renderLearn(); });
   });
   if (learn.tab === "map") {
+    bindSearchBox("learn", learn, learnSearchPick);
     bindPickMap(root, learnPick);
     /* A function, so the fullscreen map inherits the inset state as it is
        when the expand button is tapped, not as it was at render time. */
@@ -2325,6 +2384,233 @@ function renderLearn() {
       });
     });
   }
+}
+
+/* ---------- country search (home + learn) ----------
+   One big "🔎 Szukaj kraju" field in two places: on the home screen,
+   right under the account bar, and in learn mode above the continent
+   map. Typing shows matching countries at once (flag, name, capital,
+   continent); it searches country names and capitals, page language
+   first, and ignores diacritics, so "korea", "seul" and "lodz"-style
+   spellings without Polish letters still find their country. On the
+   home screen a tap opens the country card (big flag, capital, mini
+   map thumbnail like in the progress lists, mastery levels when the
+   country has been seen) with a "Pokaż w Nauce" button; in learn mode
+   a tap selects the country on the current map, switching to its
+   continent when it belongs to another one. Small countries also get
+   the zoom inset, exactly like a dot tap. */
+var SEARCH_LIMIT = 8;
+var searchIndex = null;
+function foldText(s) {
+  s = String(s == null ? "" : s).toLowerCase();
+  /* hiragana typed on a Japanese keyboard matches katakana names */
+  s = s.replace(/[\u3041-\u3096]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); });
+  if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  s = s.replace(/ł/g, "l").replace(/đ/g, "d").replace(/ø/g, "o").replace(/æ/g, "ae")
+       .replace(/œ/g, "oe").replace(/ß/g, "ss").replace(/þ/g, "th").replace(/ð/g, "d")
+       .replace(/ı/g, "i");
+  s = s.replace(/[’'`´\-–—]/g, " ").replace(/[.,・]/g, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+function buildSearchIndex() {
+  searchIndex = COUNTRIES.map(function (r) {
+    var c = BY_ISO[r[0]], fields = [];
+    ["pl", "en", "ja"].forEach(function (l) {
+      fields.push({ lang: l, name: foldText(c.name[l]), capital: foldText(c.capital[l]) });
+    });
+    return { c: c, fields: fields };
+  });
+}
+function matchTier(text, q, base) {
+  if (!text) return 99;
+  if (text.indexOf(q) === 0) return base;
+  var words = text.split(" ");
+  for (var i = 0; i < words.length; i++) if (words[i].indexOf(q) === 0) return base + 2;
+  if (text.indexOf(q) >= 0) return base + 4;
+  return 99;
+}
+function searchCountries(raw) {
+  var q = foldText(raw);
+  if (!q) return { list: [], total: 0 };
+  if (!searchIndex) buildSearchIndex();
+  var hits = [];
+  searchIndex.forEach(function (entry) {
+    var best = q === entry.c.iso ? -1 : 99;
+    entry.fields.forEach(function (f) {
+      var penalty = f.lang === lang ? 0 : 6; /* page language first */
+      best = Math.min(best, penalty + matchTier(f.name, q, 0),
+                            penalty + matchTier(f.capital, q, 1));
+    });
+    if (best < 90) hits.push({ c: entry.c, tier: best });
+  });
+  hits.sort(function (a, b) {
+    return a.tier - b.tier || a.c.name[lang].localeCompare(b.c.name[lang], lang);
+  });
+  return { list: hits.slice(0, SEARCH_LIMIT).map(function (h) { return h.c; }),
+           total: hits.length };
+}
+function contNames(c) {
+  return c.conts.map(function (x) { return t().conts[x]; }).join(" / ");
+}
+/* The map a searched country is shown on: the current one when the
+   country is on it (the world map holds every country), otherwise the
+   country's own first continent. */
+function preferredCont(c, current) {
+  if (current && (current === "WORLD" || c.conts.indexOf(current) >= 0)) return current;
+  return c.conts[0];
+}
+function searchBoxHTML(prefix, value) {
+  return '<div class="search-box" id="' + prefix + '-search">' +
+    '<div class="search-field"><span class="search-ic" aria-hidden="true">🔎</span>' +
+    '<input type="search" id="' + prefix + '-search-input" autocomplete="off" autocorrect="off" ' +
+    'autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="' +
+    esc(t().searchLabel) + '" placeholder="' + esc(t().searchPlaceholder) +
+    '" value="' + esc(value || "") + '">' +
+    '<button type="button" class="search-clear" id="' + prefix + '-search-clear" aria-label="' +
+    esc(t().searchClear) + '"' + (value ? "" : " hidden") + '>✕</button></div>' +
+    '<div class="search-results" id="' + prefix + '-search-results"></div></div>';
+}
+function renderSearchResults(container, q, onPick) {
+  if (!foldText(q)) { container.innerHTML = ""; return; }
+  var res = searchCountries(q);
+  if (!res.total) {
+    container.innerHTML = '<p class="search-none">' + esc(t().searchNone) + "</p>";
+    return;
+  }
+  container.innerHTML = res.list.map(function (c) {
+    return '<button type="button" class="search-hit" data-iso="' + c.iso + '">' +
+      '<img loading="lazy" src="' + FLAG_DATA[c.iso] + '" alt="">' +
+      '<span class="sh-main"><span class="sh-name">' + esc(c.name[lang]) + "</span>" +
+      '<span class="sh-sub">' + esc(t().capitalIs) + " " + esc(c.capital[lang]) + " • " +
+      esc(contNames(c)) + "</span></span></button>";
+  }).join("") + (res.total > res.list.length
+    ? '<p class="search-more">' + esc(t().searchMore(res.total - res.list.length)) + "</p>" : "");
+  container.querySelectorAll(".search-hit").forEach(function (b) {
+    b.addEventListener("click", function () { onPick(b.getAttribute("data-iso")); });
+  });
+}
+/* state carries searchQ/searchOpen (the learn object itself, or
+   homeSearch), so the typed text survives re-renders. */
+function bindSearchBox(prefix, state, onPick) {
+  var input = $(prefix + "-search-input"), clear = $(prefix + "-search-clear"),
+      results = $(prefix + "-search-results");
+  if (!input) return;
+  function paint() {
+    clear.hidden = !input.value;
+    if (!state.searchOpen) { results.innerHTML = ""; return; }
+    renderSearchResults(results, input.value, onPick);
+  }
+  input.addEventListener("input", function () {
+    state.searchQ = input.value; state.searchOpen = true; paint();
+  });
+  input.addEventListener("focus", function () {
+    if (input.value && !state.searchOpen) { state.searchOpen = true; paint(); }
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var first = results.querySelector(".search-hit");
+      if (first) first.click();
+    } else if (e.key === "Escape") {
+      clear.click();
+    } else if (e.key === "ArrowDown") {
+      var f = results.querySelector(".search-hit");
+      if (f) { e.preventDefault(); f.focus(); }
+    }
+  });
+  clear.addEventListener("click", function () {
+    input.value = ""; state.searchQ = ""; state.searchOpen = false; paint();
+    if (state.onClear) state.onClear();
+    input.focus();
+  });
+  results.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var hits = Array.prototype.slice.call(results.querySelectorAll(".search-hit"));
+    var i = hits.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    var n = e.key === "ArrowDown" ? hits[i + 1] : hits[i - 1];
+    if (n) n.focus(); else if (e.key === "ArrowUp") input.focus();
+  });
+  paint();
+}
+function scrollLearnMapIntoView() {
+  var el = $("screen-learn").querySelector(".visual");
+  if (el) el.scrollIntoView({ block: "center" });
+}
+/* home search: a tap opens the country card under the field */
+var homeSearch = { searchQ: "", searchOpen: false, cardIso: null };
+function homeSearchPick(iso) {
+  homeSearch.cardIso = iso;
+  homeSearch.searchOpen = false;
+  var results = $("home-search-results");
+  if (results) results.innerHTML = "";
+  renderSearchCard();
+  var card = $("home-search-card");
+  if (card && card.firstChild) card.firstChild.scrollIntoView({ block: "start" });
+}
+function renderSearchCard() {
+  var holder = $("home-search-card");
+  if (!holder) return;
+  if (!homeSearch.cardIso) { holder.innerHTML = ""; return; }
+  var c = BY_ISO[homeSearch.cardIso];
+  var cont = preferredCont(c, sel.cont);
+  var note = c.note && NOTES[c.note] ? NOTES[c.note][lang] : null;
+  var seen = masteryOf(c.iso).seen > 0 ||
+    SKILLS.some(function (sk) { return skillOf(c.iso, sk).seen > 0; });
+  holder.innerHTML = '<section class="info-card search-card" aria-live="polite">' +
+    '<button type="button" class="search-card-close" id="search-card-close" aria-label="' +
+    esc(t().close) + '">✕</button>' +
+    '<div class="fb-grid"><div class="fb-info">' + flagHTML(c, "flag") +
+    '<div class="fb-country">' + esc(c.name[lang]) + "</div>" +
+    '<div class="fb-capital">' + esc(t().capitalIs) + " <b>" + esc(c.capital[lang]) + "</b></div>" +
+    '<div class="search-cont">' + esc(contNames(c)) + "</div>" +
+    (seen ? skillPillsHTML(c.iso) : "") +
+    (note ? '<div class="fb-note">💡 ' + esc(note) + "</div>" : "") +
+    '</div><div class="fb-map">' + insetHTML(c.iso, cont, { mini: true, noClose: true }) +
+    "</div></div>" +
+    '<button type="button" class="next-btn search-learn-btn" id="search-learn-btn">' +
+    esc(t().showInLearn) + "</button></section>";
+  $("search-card-close").addEventListener("click", function () {
+    homeSearch.cardIso = null; renderSearchCard();
+  });
+  $("search-learn-btn").addEventListener("click", function () {
+    sel.cont = cont;
+    openLearn(cont, c.iso);
+    scrollLearnMapIntoView();
+  });
+}
+function refreshSearchLabels() {
+  var input = $("home-search-input"), clear = $("home-search-clear");
+  if (!input) return;
+  input.placeholder = t().searchPlaceholder;
+  input.setAttribute("aria-label", t().searchLabel);
+  if (clear) clear.setAttribute("aria-label", t().searchClear);
+  if (homeSearch.searchOpen) {
+    renderSearchResults($("home-search-results"), homeSearch.searchQ, homeSearchPick);
+  }
+  if (homeSearch.cardIso) renderSearchCard();
+}
+function bindHomeSearch() {
+  homeSearch.onClear = function () { homeSearch.cardIso = null; renderSearchCard(); };
+  bindSearchBox("home", homeSearch, homeSearchPick);
+}
+/* learn search: a tap selects the country on the current map,
+   switching continent when the country belongs to another one */
+function learnSearchPick(iso) {
+  var c = BY_ISO[iso];
+  var cont = preferredCont(c, learn.cont);
+  if (cont !== learn.cont) {
+    learn.cont = cont;
+    learn.order = sortedPool(cont).map(function (x) { return x.iso; });
+    learn.cardIdx = 0;
+  }
+  learn.tab = "map";
+  learn.selected = iso;
+  learn.zoom = isSmall(iso, cont);
+  learn.searchOpen = false;
+  renderLearn();
+  scrollLearnMapIntoView();
 }
 
 /* ---------- progress map ---------- */
@@ -3381,6 +3667,7 @@ $("start-btn").addEventListener("click", function () { startQuiz(sel.cont, sel.m
 $("learn-btn").addEventListener("click", function () { openLearn(sel.cont); });
 $("progress-btn").addEventListener("click", function () { openProgress(sel.cont); });
 $("back-btn").addEventListener("click", function () { renderHome(); showScreen("home"); });
+bindHomeSearch();
 renderHome();
 initAccount();
 
@@ -3392,6 +3679,7 @@ window.__geoquiz = {
   setLang: function (l) { lang = l; renderHome(); },
   isSmall: isSmall,
   learn: function (cont) { openLearn(cont); },
+  search: function (q) { return searchCountries(q).list.map(function (c) { return c.iso; }); },
   progress: function (cont) { openProgress(cont); },
   mastery: function () { return mastery; },
   isMastered: isMastered,
