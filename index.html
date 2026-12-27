@@ -279,7 +279,6 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .google-btn{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:800;min-height:48px;box-shadow:0 3px 10px rgba(20,51,92,.12);flex:0 0 auto}
 .google-btn:active{transform:scale(.98)}
 .google-btn:disabled{opacity:.55}
-.logout-btn{border:2px solid var(--line);background:#eef5fd;border-radius:999px;padding:9px 15px;font-size:15px;font-weight:800;min-height:44px;flex:0 0 auto}
 @media(max-width:520px){.account-bar{flex-wrap:wrap}.google-btn{width:100%;justify-content:center}}
 .modal{position:fixed;inset:0;background:rgba(10,32,58,.62);z-index:55;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 @media(min-width:640px){.modal{align-items:center}}
@@ -324,12 +323,6 @@ h2.step .num{background:var(--orange);color:#fff;width:28px;height:28px;border-r
 .mission-text{display:block;font-weight:800;font-size:15.5px;line-height:1.25;margin-bottom:5px}
 .mission-count{font-weight:800;color:var(--ink2);white-space:nowrap;font-size:15px}
 .mission-row.done .mission-count{color:var(--green);font-size:20px}
-.mot-badges{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;border:2px solid var(--line);background:#f4f9ff;border-radius:16px;padding:9px 12px;text-align:left;min-height:52px}
-.mot-badges:active{transform:scale(.99)}
-.mot-badges-icons{display:flex;gap:4px;flex:0 0 auto}
-.badge-mini{width:34px;height:34px;border-radius:50%;background:#fff6df;border:2px solid #f3d98b;display:flex;align-items:center;justify-content:center;font-size:18px}
-.mot-badges-text{flex:1;font-weight:800;font-size:16px}
-.mot-chev{font-size:24px;font-weight:800;color:var(--ink2)}
 .mot-event{display:inline-block;margin-top:8px;border-radius:999px;padding:5px 12px;font-weight:800;font-size:15px;border:2px solid}
 .mot-event.goal{background:#fff6df;border-color:#f3d98b;color:#7a5200}
 .mot-event.badge{background:#f3e8fd;border-color:#d0bfff;color:#5f3dc4}
@@ -1527,7 +1520,6 @@ function renderMotivation() {
   var today = dayStats(todayStr());
   var goal = motivation.goal, done = today.q >= goal;
   var streak = currentStreak();
-  var earned = earnedBadges();
   panel.innerHTML =
     '<section class="mot-panel">' +
     '<div class="mot-head"><span class="mot-title">🎯 ' + esc(t().goalTitle) + "</span>" +
@@ -1539,20 +1531,7 @@ function renderMotivation() {
     '<p class="mot-note">' + esc(done ? t().goalDone : t().goalLeft(goal - today.q)) + "</p>" +
     '<div class="mot-head sub"><span class="mot-title">🗺️ ' + esc(t().missionsTitle) + "</span></div>" +
     missionsState().map(missionRowHTML).join("") +
-    '<button type="button" class="mot-badges" id="mot-badges-btn">' +
-    '<span class="mot-badges-icons">' +
-    (earned.length
-      ? earned.slice(-6).map(function (b) {
-          return '<span class="badge-mini" title="' + esc(b.name[lang]) + '">' + b.icon + "</span>";
-        }).join("")
-      : '<span class="mot-note" style="margin:0">' + esc(t().badgesNone) + "</span>") +
-    "</span>" +
-    '<span class="mot-badges-text">🏅 ' + esc(t().badgesTitle) + " · " +
-    esc(t().badgesCount(earned.length, BADGES.length)) + "</span>" +
-    '<span class="mot-chev" aria-hidden="true">›</span></button>' +
     "</section>";
-  var btn = $("mot-badges-btn");
-  if (btn) btn.addEventListener("click", openAccountModal);
 }
 function badgeCellHTML(b) {
   var earnedOn = motivation.badges[b.id];
@@ -3414,7 +3393,8 @@ function renderAccount() {
     main = '<button type="button" class="account-main" id="account-main">' + avatarImgHTML() +
       '<span class="account-text"><span class="account-name">' + esc(name) + "</span>" +
       '<span class="account-desc">' + esc(desc) + "</span></span></button>";
-    side = '<button type="button" class="logout-btn" id="logout-btn">' + esc(t().logout) + "</button>";
+    /* No sign-out button in the account bar: signing out lives in the
+       account modal (tap the avatar / account name), like the badges. */
   } else {
     /* Logged out: only information about signing in with Google —
        no avatar and no avatar choice. */
@@ -3430,8 +3410,6 @@ function renderAccount() {
   }
   var login = $("login-btn");
   if (login) login.addEventListener("click", loginGoogle);
-  var logout = $("logout-btn");
-  if (logout) logout.addEventListener("click", logoutGoogle);
   renderMotivation();
 }
 
